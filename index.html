@@ -3164,6 +3164,7 @@
             '<div class="stack">' +
               '<div class="field"><label for="obUsername">اسم المستخدم</label><input id="obUsername" class="input" type="text" placeholder="أدخل اسم المستخدم" autocomplete="username" /></div>' +
               '<div class="field"><label for="obPassword">كلمة المرور</label><input id="obPassword" class="input" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password" /></div>' +
+              '<div id="obLoginErr" class="field-err hidden" role="alert">اسم المستخدم أو كلمة المرور غير صحيحة.</div>' +
             '</div>' +
             '<div class="stack-sm">' +
               '<button type="button" class="btn btn-filled btn-lg w-full" id="obLoginBtn">تسجيل الدخول</button>' +
@@ -3171,11 +3172,24 @@
             '</div>' +
           '</div>';
 
+        const userInput = document.getElementById('obUsername');
+        const passInput = document.getElementById('obPassword');
+        const errBox = document.getElementById('obLoginErr');
+
         function loginAsUser() {
+          const u = (userInput.value || '').trim();
+          const p = (passInput.value || '').trim();
+          if (u !== 'ايمن مناف ذياب' || p !== '70006000') {
+            errBox.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة.';
+            errBox.classList.remove('hidden');
+            haptic('reject');
+            return;
+          }
+          errBox.classList.add('hidden');
           state = loadState();
           state.settings.setupCompleted = true;
           state.settings.orgName = state.settings.orgName || DEFAULT_ORG_NAME;
-          state.settings.userName = state.settings.userName || 'مسؤول العُهد والموجودات';
+          state.settings.userName = 'ايمن مناف ذياب';
           state.settings.isGuest = false;
           logAudit('تهيئة', 'تسجيل الدخول للنظام: ' + state.settings.orgName);
           saveState();
@@ -3185,6 +3199,12 @@
           navigate('dashboard');
           showSnackbar('مرحباً بك في ' + state.settings.orgName);
         }
+
+        const onEnter = (e) => { if (e.key === 'Enter') loginAsUser(); };
+        userInput.addEventListener('keydown', onEnter);
+        passInput.addEventListener('keydown', onEnter);
+        userInput.addEventListener('input', () => errBox.classList.add('hidden'));
+        passInput.addEventListener('input', () => errBox.classList.add('hidden'));
 
         function loginAsGuest() {
           const guestData = buildGuestReadOnlyData();
