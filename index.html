@@ -1927,7 +1927,7 @@
       function getAppLogoImgTag(altText, cls, gradSuffix) {
         const alt = escapeHtml(altText || DEFAULT_ORG_NAME);
         const classAttr = cls ? ' class="' + escapeHtml(cls) + '"' : '';
-        return '<img' + classAttr + ' src="' + DEFAULT_LOGO_URL + '" alt="' + alt + '" style="object-fit:contain;background:#fff;border-radius:50%;" />';
+        return '<img' + classAttr + ' src="' + DEFAULT_LOGO_URL + '" alt="' + alt + '" style="width:100%;height:100%;max-width:100%;max-height:100%;display:block;object-fit:contain;background:#fff;border-radius:50%;" />';
       }
 
       function getAppLogoSvg(gradSuffix) {
@@ -3138,7 +3138,7 @@
         root.innerHTML =
           '<div class="onboarding-card ex-enter">' +
             '<div class="onboarding-hero">' +
-              '<div style="width:68px;height:68px;flex-shrink:0;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,0.16);display:flex;align-items:center;justify-content:center;">' +
+              '<div style="width:74px;height:74px;min-width:74px;flex-shrink:0;border-radius:50%;overflow:hidden;background:#fff;padding:2px;box-shadow:0 6px 18px rgba(0,0,0,0.16);display:flex;align-items:center;justify-content:center;">' +
                 getAppLogoImgTag(DEFAULT_ORG_NAME, '', 'ob') +
               '</div>' +
               '<div>' +
@@ -5344,19 +5344,6 @@
         else if (ui.view === 'inventory') renderInventory();
         else if (ui.view === 'settings') renderSettings();
         else renderDashboard();
-        if (isGuestMode()) {
-          const vc = document.getElementById('viewContainer');
-          if (vc && !document.getElementById('guestModeBanner')) {
-            vc.insertAdjacentHTML('afterbegin',
-              '<div id="guestModeBanner" class="guest-banner">' +
-                '<span>وضع الضيف — للعرض فقط (لا يُسمح بالتعديل أو الحذف أو التصدير)</span>' +
-                '<button type="button" class="btn btn-outlined btn-sm" id="exitGuestModeBtn">خروج / تسجيل الدخول</button>' +
-              '</div>'
-            );
-            const eb = document.getElementById('exitGuestModeBtn');
-            if (eb) eb.onclick = exitGuestMode;
-          }
-        }
         renderDevContactCard();
       }
 
