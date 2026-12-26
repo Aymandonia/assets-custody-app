@@ -3365,25 +3365,25 @@
           '<section class="charts-grid">' +
             '<article class="card ex-enter" style="--i:3">' +
               '<div class="section-header" style="margin-bottom:14px;">' +
-                '<div><h3 class="section-title">التكلفة التقديرية حسب القسم</h3><p class="section-sub">إجمالي قيمة المواد بعهدة كل إدارة أو قسم</p></div>' +
-                '<span class="value-pill">' + escapeHtml(getCurrency()) + '</span>' +
-              '</div>' +
-              buildDeptValueChart(deptVals) +
-            '</article>' +
-            '<article class="card ex-enter" style="--i:4">' +
-              '<div class="section-header" style="margin-bottom:14px;">' +
                 '<div><h3 class="section-title">حالات الموجودات الموزّعة</h3><p class="section-sub">توزيع القطع حسب الحالة التشغيلية</p></div>' +
               '</div>' +
               buildConditionDonutChart(condGood, condMid, condBad) +
+            '</article>' +
+            '<article class="card ex-enter" style="--i:4">' +
+              '<div class="section-header" style="margin-bottom:14px;">' +
+                '<div><h3 class="section-title">أكثر المواد توزيعاً</h3><p class="section-sub">حسب إجمالي القطع المسجّلة بالذمم</p></div>' +
+                '<button type="button" class="btn btn-text btn-sm" id="dashGoCatBtn">عرض المخزن</button>' +
+              '</div>' +
+              buildTopItemsBarChart(topItems) +
             '</article>' +
           '</section>' +
 
           '<article class="card ex-enter" style="--i:5">' +
             '<div class="section-header" style="margin-bottom:14px;">' +
-              '<div><h3 class="section-title">أكثر المواد توزيعاً</h3><p class="section-sub">حسب إجمالي القطع المسجّلة بالذمم</p></div>' +
-              '<button type="button" class="btn btn-text btn-sm" id="dashGoCatBtn">عرض المخزن</button>' +
+              '<div><h3 class="section-title">التكلفة التقديرية حسب القسم</h3><p class="section-sub">إجمالي قيمة المواد بعهدة كل إدارة أو قسم</p></div>' +
+              '<span class="value-pill">' + escapeHtml(getCurrency()) + '</span>' +
             '</div>' +
-            buildTopItemsBarChart(topItems) +
+            buildDeptValueChart(deptVals) +
           '</article>';
 
         document.getElementById('dashAddEmpBtn').onclick = () => openEmployeeModal(null);
