@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="theme-color" content="#0a635a" />
-  <title>ذِمّة — نظام إدارة الموجودات الثابتة والعُهد المخزنية</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23108378'/%3E%3Cstop offset='100%25' stop-color='%2305423d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 14L49 23.5V40.5L32 50L15 40.5V23.5Z' fill='%23ffffff' fill-opacity='.14' stroke='%239ee6dd' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M32 19L44 25.8L32 32.6L20 25.8Z' fill='%23ffffff'/%3E%3Cpath d='M20 25.8L32 32.6V45.6L20 38.8Z' fill='%23b8efe8'/%3E%3Cpath d='M44 25.8L32 32.6V45.6L44 38.8Z' fill='%236bd4c8'/%3E%3Ccircle cx='46' cy='46' r='10' fill='%23f59e0b' stroke='%2305423d' stroke-width='2.5'/%3E%3Cpath d='M41.8 46L44.8 49L50.4 43.2' fill='none' stroke='%231f1300' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>رئاسة الوزراء - مؤسسة الشهداء (نظام ذمة)</title>
+  <link rel="icon" type="image/png" href="./logo.png?v=3" />
   <style>
     /* =====================================================================
        1. MATERIAL 3 EXPRESSIVE DESIGN TOKENS
@@ -427,7 +430,7 @@
       overflow: hidden;
       flex-shrink: 0;
     }
-    .brand-logo svg, .brand-logo img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 14px; }
+    .brand-logo svg, .brand-logo img { width: 100%; height: 100%; display: block; object-fit: contain; background: #fff; border-radius: 50%; }
 
     .rail-brand-text { min-width: 0; }
     .rail-brand-title { font-weight: 800; font-size: 1rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1474,7 +1477,19 @@
       background: var(--surface-container-highest);
       display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
     }
-    .logo-preview svg, .logo-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .ob-logo-wrap {
+      width: 78px; height: 78px; min-width: 78px; min-height: 78px; flex-shrink: 0;
+      border-radius: 50%; overflow: hidden; background: #fff; padding: 3px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      display: grid; place-items: center;
+    }
+    .ob-logo-wrap img {
+      width: 100% !important; height: 100% !important;
+      max-width: 100% !important; max-height: 100% !important;
+      display: block !important; object-fit: contain !important;
+      border-radius: 50% !important;
+    }
+    .logo-preview svg, .logo-preview img { width: 100%; height: 100%; display: block; object-fit: contain; background: #fff; border-radius: 50%; }
 
     .empty-state {
       text-align: center;
@@ -1922,12 +1937,12 @@
       }
 
       const DEFAULT_ORG_NAME = 'رئاسة الوزراء - مؤسسة الشهداء (نظام ذمة)';
-      const DEFAULT_LOGO_URL = './logo.png';
+      const DEFAULT_LOGO_URL = './logo.png?v=3';
 
       function getAppLogoImgTag(altText, cls, gradSuffix) {
         const alt = escapeHtml(altText || DEFAULT_ORG_NAME);
         const classAttr = cls ? ' class="' + escapeHtml(cls) + '"' : '';
-        return '<img' + classAttr + ' src="' + DEFAULT_LOGO_URL + '" alt="' + alt + '" style="width:100%;height:100%;max-width:100%;max-height:100%;display:block;object-fit:contain;background:#fff;border-radius:50%;" />';
+        return '<img' + classAttr + ' src="' + DEFAULT_LOGO_URL + '" width="72" height="72" alt="' + alt + '" style="width:100%;height:100%;max-width:100%;max-height:100%;display:block;object-fit:contain;background:#fff;border-radius:50%;" />';
       }
 
       function getAppLogoSvg(gradSuffix) {
@@ -3138,7 +3153,7 @@
         root.innerHTML =
           '<div class="onboarding-card ex-enter">' +
             '<div class="onboarding-hero">' +
-              '<div style="width:74px;height:74px;min-width:74px;flex-shrink:0;border-radius:50%;overflow:hidden;background:#fff;padding:2px;box-shadow:0 6px 18px rgba(0,0,0,0.16);display:flex;align-items:center;justify-content:center;">' +
+              '<div class="ob-logo-wrap">' +
                 getAppLogoImgTag(DEFAULT_ORG_NAME, '', 'ob') +
               '</div>' +
               '<div>' +
@@ -3157,21 +3172,18 @@
           '</div>';
 
         function loginAsUser() {
-          state.settings = createDefaultSettings();
+          state = loadState();
           state.settings.setupCompleted = true;
-          state.settings.orgName = DEFAULT_ORG_NAME;
-          state.settings.userName = 'مسؤول العُهد والموجودات';
+          state.settings.orgName = state.settings.orgName || DEFAULT_ORG_NAME;
+          state.settings.userName = state.settings.userName || 'مسؤول العُهد والموجودات';
           state.settings.isGuest = false;
-          state.catalog = [];
-          state.employees = [];
-          state.auditLog = [];
-          logAudit('تهيئة', 'تسجيل الدخول للنظام: ' + DEFAULT_ORG_NAME);
+          logAudit('تهيئة', 'تسجيل الدخول للنظام: ' + state.settings.orgName);
           saveState();
           root.classList.add('hidden');
           document.getElementById('appShell').classList.remove('hidden');
           haptic('confirm');
           navigate('dashboard');
-          showSnackbar('مرحباً بك في ' + DEFAULT_ORG_NAME);
+          showSnackbar('مرحباً بك في ' + state.settings.orgName);
         }
 
         function loginAsGuest() {
@@ -5387,14 +5399,9 @@
           window.visualViewport.addEventListener('resize', syncKb);
         }
 
-        /* If first launch without setup: show login/onboarding screen */
-        if (!state.settings.setupCompleted) {
-          renderOnboarding();
-        } else {
-          document.getElementById('onboardingRoot').classList.add('hidden');
-          document.getElementById('appShell').classList.remove('hidden');
-          renderApp();
-        }
+        /* Always show login screen on page open / refresh */
+        state.settings.isGuest = false;
+        renderOnboarding();
       }
 
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
