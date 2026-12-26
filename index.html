@@ -1507,6 +1507,18 @@
     }
     .bulk-picker-row.is-checked { background: var(--primary-container); color: var(--on-primary-container); }
 
+    /* Guest Read-Only Mode Banner */
+    .guest-banner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: var(--warning-container); color: var(--on-warning-container);
+      border: 1px solid rgba(180, 83, 9, 0.25);
+      border-radius: var(--shape-xl);
+      padding: 12px 16px;
+      margin-bottom: var(--space-3);
+      font-size: 0.86rem; font-weight: 700;
+    }
+    .guest-banner .btn { flex-shrink: 0; }
+
     /* =====================================================================
        9. NATIVE <dialog> MODAL / BOTTOM SHEET & SNACKBAR
        ===================================================================== */
@@ -1909,6 +1921,15 @@
         } catch (e) {}
       }
 
+      const DEFAULT_ORG_NAME = 'رئاسة الوزراء - مؤسسة الشهداء (نظام ذمة)';
+      const DEFAULT_LOGO_URL = './logo.png';
+
+      function getAppLogoImgTag(altText, cls, gradSuffix) {
+        const alt = escapeHtml(altText || DEFAULT_ORG_NAME);
+        const classAttr = cls ? ' class="' + escapeHtml(cls) + '"' : '';
+        return '<img' + classAttr + ' src="' + DEFAULT_LOGO_URL + '" alt="' + alt + '" style="object-fit:contain;background:#fff;border-radius:50%;" />';
+      }
+
       function getAppLogoSvg(gradSuffix) {
         const gid = 'dhimmaGrad_' + (gradSuffix || 'main');
         return (
@@ -1932,10 +1953,11 @@
       function createDefaultSettings() {
         return {
           setupCompleted: false,
-          userName: '',
-          orgName: '',
+          userName: 'مسؤول العُهد والموجودات',
+          orgName: DEFAULT_ORG_NAME,
           deptName: '',
           logoDataUrl: '',
+          isGuest: false,
           formTitle: 'استمارة ذمة موظف وعُهدة مخزنية',
           declarationText: DEFAULT_DECLARATION,
           clearanceText: DEFAULT_CLEARANCE_TEXT,
@@ -2388,7 +2410,106 @@
         }
       }
 
+      function isGuestMode() {
+        return !!(state && state.settings && state.settings.isGuest);
+      }
+
+      function guardGuestReadOnly() {
+        if (!isGuestMode()) return false;
+        showSnackbar('وضع الضيف للعرض فقط: لا يُسمح بالتعديل أو الحذف أو التصدير.');
+        return true;
+      }
+
+      function buildGuestReadOnlyData() {
+        const catalog = PRESET_CATALOG_ITEMS.map((p, idx) => ({
+          id: 'gcat_' + String(idx + 1).padStart(2, '0'),
+          name: p.name,
+          category: p.category,
+          material: p.material,
+          unit: p.unit,
+          warehouseQty: 12 + ((idx * 5) % 35),
+          reorderPoint: 8,
+          unitPrice: p.unitPrice
+        }));
+
+        const iraqiNames = [
+          'علي حسن كاظم الجبوري', 'زينب كريم جبار الساعدي', 'مصطفى جاسم محمد التميمي', 'نور الهدى قاسم عبد العاني',
+          'حيدر عادل حسين الدليمي', 'رسل صباح مهدي العبيدي', 'أحمد رضا طارق الخفاجي', 'مريم سعدون نوري الزبيدي',
+          'سجاد هادي علوان الموسوي', 'تبارك فاضل رشيد الربيعي', 'حسين علي محسن الكعبي', 'زهراء عباس شاكر المعموري',
+          'عمر خالد لطيف الشمري', 'فاطمة صادق جليل الخالدي', 'كرار محمد باقر الكناني', 'رقية نزار حامد الحسيني',
+          'منتظر رحيم عبد المالكي', 'آية عماد صبري العزاوي', 'محمد جواد كريم البغدادي', 'شهد رائد توفيق الموصلي',
+          'يوسف صلاح مجيد البصراوي', 'هبة سلام داود السامرائي', 'جعفر طالب هاشم النجفي', 'سرى وائل عبد الله الكربلائي',
+          'عبد الله محمود رشيد القيسي', 'دعاء باسم فرحان الخزرجي', 'رضا تحسين جاسم اللامي', 'إيمان حازم عطية الفلاحي',
+          'أمير شاكر كاظم الحجامي', 'ضحى عامر فؤاد الجنابي', 'مهدي حميد خلف الشويلي', 'نبأ وليد صبحي الآلوسي',
+          'قاسم نوري مزهر العتبي', 'رنا مهند سلمان البياتي', 'سيف الدين ضياء هادي التكريتي', 'بنين علي عبد الأمير الحكيم',
+          'ليث عمار عبد الرزاق الراوي', 'مروة طه إبراهيم الكبيسي', 'حسنين جواد حسين الشاهين', 'هديل غازي مجيد البديري',
+          'طارق عزيز نعمة السبعاوي', 'نرجس حيدر عبد الصاحب الفرطوسي', 'باسم ماجد خضير الحلفي', 'غدير سامي حمزة السوداني',
+          'أنس صباح نجم العجيلي', 'إسراء كمال لطفي الطائي', 'ذو الفقار رحمان عبد الدراجي', 'رغد ناصر عبيد المسعودي',
+          'علياء محمود هادي الصافي', 'سعدون جبار خلف المياحي'
+        ];
+        const departments = [
+          'الشؤون الإدارية', 'تقنية المعلومات', 'المالية والمحاسبة', 'الموارد البشرية',
+          'الشؤون القانونية', 'المخازن والموجودات', 'التخطيط والمتابعة', 'العلاقات والإعلام',
+          'الهندسة والصيانة', 'الرقابة والتدقيق الداخلي'
+        ];
+        const prefixes = ['0770', '0771', '0780', '0781', '0750', '0790'];
+        const buildings = ['بناية المؤسسة - الطابق الأول', 'بناية المؤسسة - الطابق الثاني', 'بناية المؤسسة - الطابق الثالث', 'ملحق الخدمات - جناح ب', 'المقر العام - الجناح الشرقي'];
+        const baseYear = new Date().getFullYear();
+
+        const employees = [];
+        let itemSeq = 1;
+        for (let i = 0; i < iraqiNames.length; i++) {
+          const dept = departments[i % departments.length];
+          const pfx = prefixes[i % prefixes.length];
+          const mid = String(140 + ((i * 37) % 820)).padStart(3, '0');
+          const end = String(1100 + ((i * 193) % 8800)).padStart(4, '0');
+          /* Each employee gets strictly between 30 and 50 items */
+          const itemCount = 30 + ((i * 7 + 3) % 21);
+          const items = [];
+          for (let j = 0; j < itemCount; j++) {
+            const cat = catalog[(j + i * 3) % catalog.length];
+            const seed = (i * 31 + j * 17) % 100;
+            const condition = seed < 78 ? 'جيد' : (seed < 94 ? 'وسط' : 'تالف');
+            items.push({
+              id: 'git_' + (itemSeq++),
+              itemName: cat.name,
+              material: cat.material,
+              qty: 1,
+              condition: condition,
+              unitPrice: cat.unitPrice,
+              auditStatus: 'verified',
+              lastAuditDate: new Date(baseYear, (i + j) % 10, 1 + ((i * 5 + j * 3) % 27)).toISOString(),
+              auditNote: '',
+              notes: j % 5 === 0 ? ('رقم تسلسلي: SN-' + baseYear + '-' + String(100 + i) + '-' + String(j + 1).padStart(2, '0')) : ''
+            });
+          }
+          employees.push({
+            id: 'gemp_' + (i + 1),
+            name: iraqiNames[i],
+            empCode: 'IQ-' + String(1001 + i),
+            phone: pfx + mid + end,
+            dept: dept,
+            jobTitle: 'موظف',
+            capacity: null,
+            cleared: false,
+            clearance: null,
+            notes: buildings[i % buildings.length],
+            items: items
+          });
+        }
+        return { catalog, employees };
+      }
+
+      function exitGuestMode() {
+        state = loadState();
+        state.settings.isGuest = false;
+        state.settings.setupCompleted = false;
+        applyTheme();
+        renderOnboarding();
+      }
+
       function saveState() {
+        if (isGuestMode()) return true;
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           return true;
@@ -2865,7 +2986,7 @@
       function renderBrandLogoInto(el, gradSuffix) {
         if (!el) return;
         const safe = safeLogoUrl(state.settings.logoDataUrl);
-        el.innerHTML = safe ? '<img src="' + safe + '" alt="شعار الجهة" />' : getAppLogoSvg(gradSuffix);
+        el.innerHTML = safe ? '<img src="' + safe + '" alt="شعار الجهة" />' : getAppLogoImgTag(DEFAULT_ORG_NAME, '', gradSuffix);
       }
 
       /* =================================================================
@@ -3006,7 +3127,7 @@
       }
 
       /* =================================================================
-         K. ONBOARDING (Direct Login Setup)
+         K. LOGIN & GUEST ENTRY
          ================================================================= */
       function renderOnboarding() {
         const root = document.getElementById('onboardingRoot');
@@ -3017,85 +3138,69 @@
         root.innerHTML =
           '<div class="onboarding-card ex-enter">' +
             '<div class="onboarding-hero">' +
-              renderShapeAvatar({ shape: 'cookie12', tone: 'solid', size: 62, icon: 'layers', iconClass: 'icon-lg' }) +
+              '<div style="width:68px;height:68px;flex-shrink:0;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,0.16);display:flex;align-items:center;justify-content:center;">' +
+                getAppLogoImgTag(DEFAULT_ORG_NAME, '', 'ob') +
+              '</div>' +
               '<div>' +
-                '<h1 id="onboardingTitle" style="margin:0;font-size:1.35rem;font-weight:800;">مرحباً بك في نظام ذِمّة</h1>' +
-                '<p style="margin:4px 0 0;font-size:0.86rem;opacity:0.9;">إدارة الموجودات الثابتة، المخزن، الجرد السنوي، وإخلاء الطرف وبراءة الذمة. يعمل بالكامل دون إنترنت.</p>' +
+                '<h1 id="onboardingTitle" style="margin:0;font-size:1.25rem;font-weight:800;">' + escapeHtml(DEFAULT_ORG_NAME) + '</h1>' +
+                '<p style="margin:4px 0 0;font-size:0.84rem;opacity:0.9;">نظام إدارة الموجودات الثابتة، المخزن، الجرد السنوي، وإخلاء الطرف وبراءة الذمة.</p>' +
               '</div>' +
             '</div>' +
             '<div class="stack">' +
-              '<div class="form-grid cols-2">' +
-                '<div class="field"><label for="obUserName">اسم المسؤول</label><input id="obUserName" class="input" type="text" placeholder="مثال: علي حسن كاظم الجبوري" autocomplete="name" /></div>' +
-                '<div class="field"><label for="obOrgName">اسم الوزارة / الدائرة / المؤسسة</label><input id="obOrgName" class="input" type="text" placeholder="مثال: دائرة الخدمات الإدارية والمالية" /></div>' +
-              '</div>' +
-              '<div class="field"><label for="obDeptName">اسم القسم / الشعبة (اختياري)</label><input id="obDeptName" class="input" type="text" placeholder="اختياري" /></div>' +
-              '<div class="field">' +
-                '<label>شعار الجهة (اختياري)</label>' +
-                '<div class="logo-upload-box">' +
-                  '<div class="logo-preview" id="obLogoPreview">' + getAppLogoSvg('obp') + '</div>' +
-                  '<div class="stack-sm" style="flex:1;min-width:170px;">' +
-                    '<input id="obLogoInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />' +
-                    '<div class="flex-row" style="flex-wrap:wrap;">' +
-                      '<button type="button" class="btn btn-tonal btn-sm" id="obLogoPickBtn">' + iconSvg('upload') + '<span>اختيار شعار</span></button>' +
-                      '<button type="button" class="btn btn-text btn-sm hidden" id="obLogoRemoveBtn">إزالة</button>' +
-                    '</div>' +
-                    '<span class="field-hint">PNG / JPG / WEBP — يُضغط تلقائياً للطباعة الرسمية A4.</span>' +
-                  '</div>' +
-                '</div>' +
-              '</div>' +
+              '<div class="field"><label for="obUsername">اسم المستخدم</label><input id="obUsername" class="input" type="text" placeholder="أدخل اسم المستخدم" autocomplete="username" /></div>' +
+              '<div class="field"><label for="obPassword">كلمة المرور</label><input id="obPassword" class="input" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password" /></div>' +
             '</div>' +
             '<div class="stack-sm">' +
-              '<button type="button" class="btn btn-filled btn-lg w-full" id="obStartEmptyBtn">تسجيل الدخول</button>' +
+              '<button type="button" class="btn btn-filled btn-lg w-full" id="obLoginBtn">تسجيل الدخول</button>' +
+              '<button type="button" class="btn btn-outlined btn-lg w-full" id="obGuestBtn">الدخول كضيف</button>' +
             '</div>' +
           '</div>';
 
-        const logoInput = document.getElementById('obLogoInput');
-        const logoRemove = document.getElementById('obLogoRemoveBtn');
-        const logoPreview = document.getElementById('obLogoPreview');
-
-        document.getElementById('obLogoPickBtn').onclick = () => logoInput.click();
-        logoInput.onchange = function () {
-          const file = logoInput.files && logoInput.files[0];
-          if (!file) return;
-          handleLogoFile(file, (dataUrl) => {
-            ui.tempOnboardingLogo = dataUrl;
-            logoPreview.innerHTML = '<img src="' + dataUrl + '" alt="معاينة الشعار" />';
-            logoRemove.classList.remove('hidden');
-          }, (msg) => { showSnackbar(msg); logoInput.value = ''; });
-        };
-        logoRemove.onclick = function () {
-          ui.tempOnboardingLogo = '';
-          logoPreview.innerHTML = getAppLogoSvg('obp');
-          logoRemove.classList.add('hidden');
-          logoInput.value = '';
-        };
-
-        function finish() {
-          const userName = document.getElementById('obUserName').value.trim() || 'مسؤول العُهد والموجودات';
-          const orgName = document.getElementById('obOrgName').value.trim() || 'دائرة الشؤون الإدارية والمالية';
-          const deptName = document.getElementById('obDeptName').value.trim();
-          const currency = 'د.ع';
-
+        function loginAsUser() {
+          state.settings = createDefaultSettings();
           state.settings.setupCompleted = true;
-          state.settings.userName = userName;
-          state.settings.orgName = orgName;
-          state.settings.deptName = deptName;
-          state.settings.currency = currency;
-          state.settings.logoDataUrl = ui.tempOnboardingLogo || '';
-
+          state.settings.orgName = DEFAULT_ORG_NAME;
+          state.settings.userName = 'مسؤول العُهد والموجودات';
+          state.settings.isGuest = false;
           state.catalog = [];
           state.employees = [];
-          logAudit('تهيئة', 'تسجيل الدخول وتهيئة النظام للجهة: ' + orgName);
-          ui.tempOnboardingLogo = '';
+          state.auditLog = [];
+          logAudit('تهيئة', 'تسجيل الدخول للنظام: ' + DEFAULT_ORG_NAME);
           saveState();
           root.classList.add('hidden');
           document.getElementById('appShell').classList.remove('hidden');
           haptic('confirm');
           navigate('dashboard');
-          showSnackbar('تم تسجيل الدخول وتجهيز النظام بنجاح.');
+          showSnackbar('مرحباً بك في ' + DEFAULT_ORG_NAME);
         }
 
-        document.getElementById('obStartEmptyBtn').onclick = finish;
+        function loginAsGuest() {
+          const guestData = buildGuestReadOnlyData();
+          state = {
+            settings: Object.assign(createDefaultSettings(), {
+              setupCompleted: true,
+              orgName: DEFAULT_ORG_NAME,
+              userName: 'ضيف (للعرض فقط)',
+              isGuest: true
+            }),
+            catalog: guestData.catalog,
+            employees: guestData.employees,
+            auditLog: [{
+              id: uid('aud'),
+              date: new Date().toISOString(),
+              type: 'معاينة',
+              details: 'دخول بوضع الضيف (للعرض فقط): 50 موظفاً وبيانات استعراضية كاملة.'
+            }]
+          };
+          root.classList.add('hidden');
+          document.getElementById('appShell').classList.remove('hidden');
+          haptic('tap');
+          navigate('dashboard');
+          showSnackbar('تم الدخول كضيف — للعرض فقط (بدون تعديل أو حذف أو تصدير).');
+        }
+
+        document.getElementById('obLoginBtn').onclick = loginAsUser;
+        document.getElementById('obGuestBtn').onclick = loginAsGuest;
       }
 
       /* =================================================================
@@ -3507,6 +3612,7 @@
       }
 
       function openEmployeeModal(empId) {
+        if (guardGuestReadOnly()) return;
         const existing = empId ? state.employees.find(e => e.id === empId) : null;
         const depts = getUniqueDepartments();
 
@@ -3567,6 +3673,7 @@
       }
 
       function deleteEmployeeWithConfirm(empId) {
+        if (guardGuestReadOnly()) return;
         const idx = state.employees.findIndex(e => e.id === empId);
         if (idx === -1) return;
         const emp = state.employees[idx];
@@ -3738,11 +3845,11 @@
         const rc = document.getElementById('reprintClearanceBtn');
         if (rc) rc.onclick = () => openPrintPreview('clearance', { empId: emp.id });
         const re = document.getElementById('reactivateEmpBtn');
-        if (re) re.onclick = () => confirmDialog('إعادة تفعيل الموظف', 'هل تريد إعادة تفعيل حساب "' + emp.name + '" لإمكانية تسجيل عُهد جديدة؟ (يبقى سجل الإخلاء محفوظاً في سجل العمليات)', 'إعادة تفعيل', () => {
+        if (re) re.onclick = () => { if (guardGuestReadOnly()) return; confirmDialog('إعادة تفعيل الموظف', 'هل تريد إعادة تفعيل حساب "' + emp.name + '" لإمكانية تسجيل عُهد جديدة؟ (يبقى سجل الإخلاء محفوظاً في سجل العمليات)', 'إعادة تفعيل', () => {
           emp.cleared = false;
           logAudit('تعديل', 'إعادة تفعيل الموظف بعد إخلاء طرف سابق: ' + emp.name);
           saveState(); renderApp(); showSnackbar('تمت إعادة تفعيل الموظف.');
-        });
+        }); };
         document.getElementById('empShareBtn').onclick = () => shareEmployeeSummary(emp);
         document.getElementById('empPrintFormBtn').onclick = () => openPrintPreview('employee', { empId: emp.id });
         document.getElementById('empDetailEditBtn').onclick = () => openEmployeeModal(emp.id);
@@ -3770,6 +3877,7 @@
         };
         const verAll = document.getElementById('verifyAllEmpBtn');
         if (verAll) verAll.onclick = () => {
+          if (guardGuestReadOnly()) return;
           const now = new Date().toISOString();
           items.forEach(it => { it.auditStatus = 'verified'; it.lastAuditDate = now; it.auditNote = ''; });
           logAudit('جرد', 'تأكيد جرد ومطابقة جميع عُهد "' + emp.name + '" (' + items.length + ' سجل)');
@@ -3789,6 +3897,7 @@
         document.querySelectorAll('[data-qty-plus]').forEach(b => { b.onclick = () => adjustItemQty(emp.id, b.getAttribute('data-qty-plus'), 1); });
         document.querySelectorAll('[data-verify-item]').forEach(b => {
           b.onclick = () => {
+            if (guardGuestReadOnly()) return;
             const it = items.find(x => x.id === b.getAttribute('data-verify-item'));
             if (!it) return;
             if (it.auditStatus === 'verified') { it.auditStatus = 'pending'; it.lastAuditDate = null; }
@@ -3799,6 +3908,7 @@
         });
         document.querySelectorAll('[data-cond-select]').forEach(sel => {
           sel.onchange = () => {
+            if (guardGuestReadOnly()) { renderEmployeeDetail(); return; }
             const it = items.find(x => x.id === sel.getAttribute('data-cond-select'));
             if (!it) return;
             const prev = it.condition;
@@ -3845,6 +3955,7 @@
         });
 
         document.getElementById('ftVerifyBtn').onclick = () => {
+          if (guardGuestReadOnly()) return;
           const now = new Date().toISOString();
           const set = new Set(ui.selectedItemIds);
           emp.items.forEach(it => { if (set.has(it.id)) { it.auditStatus = 'verified'; it.lastAuditDate = now; it.auditNote = ''; } });
@@ -3856,6 +3967,7 @@
         document.getElementById('ftTransferBtn').onclick = () => openTransferModal(emp.id, ui.selectedItemIds.slice());
         document.getElementById('ftReturnBtn').onclick = () => returnItemsToWarehouse(emp.id, ui.selectedItemIds.slice());
         document.getElementById('ftCondBtn').onclick = () => {
+          if (guardGuestReadOnly()) return;
           openModal({
             title: 'تغيير حالة ' + count + ' مواد دفعة واحدة',
             bodyHtml: '<div class="field"><label for="bulkCondSel">الحالة الجديدة</label><select id="bulkCondSel" class="select"><option value="جيد">✓ جيد</option><option value="وسط">! وسط</option><option value="تالف">✕ تالف</option></select></div>',
@@ -3884,6 +3996,7 @@
       }
 
       function adjustItemQty(empId, itemId, delta) {
+        if (guardGuestReadOnly()) return;
         const emp = state.employees.find(e => e.id === empId);
         const it = emp && (emp.items || []).find(x => x.id === itemId);
         if (!it) return;
@@ -3895,6 +4008,7 @@
       }
 
       function returnItemsToWarehouse(empId, itemIds) {
+        if (guardGuestReadOnly()) return;
         const emp = state.employees.find(e => e.id === empId);
         if (!emp || !itemIds.length) return;
         const set = new Set(itemIds);
@@ -3923,6 +4037,7 @@
       }
 
       function deleteCustodyItemsWithUndo(empId, itemIds) {
+        if (guardGuestReadOnly()) return;
         const emp = state.employees.find(e => e.id === empId);
         if (!emp || !itemIds.length) return;
         const set = new Set(itemIds);
@@ -3942,6 +4057,7 @@
 
       /* Single Item Add / Edit Modal */
       function openCustodyItemModal(empId, itemId) {
+        if (guardGuestReadOnly()) return;
         const emp = state.employees.find(e => e.id === empId);
         if (!emp) return;
         const existing = itemId ? (emp.items || []).find(x => x.id === itemId) : null;
@@ -4017,6 +4133,7 @@
 
       /* BULK ADD MULTIPLE ITEMS MODAL (50 Ready-Made Preset Items + Per-Item Condition) */
       function openBulkAddModal(empId) {
+        if (guardGuestReadOnly()) return;
         const emp = state.employees.find(e => e.id === empId);
         if (!emp) return;
         let query = '';
@@ -4194,6 +4311,7 @@
 
       /* Single or Bulk Transfer Modal */
       function openTransferModal(fromEmpId, itemIds) {
+        if (guardGuestReadOnly()) return;
         const fromEmp = state.employees.find(e => e.id === fromEmpId);
         if (!fromEmp || !itemIds.length) return;
         const set = new Set(itemIds);
@@ -4256,6 +4374,7 @@
          O. CLEARANCE & DISCHARGE WIZARD (إخلاء الطرف وبراءة الذمة)
          ================================================================= */
       function openClearanceModal(empId) {
+        if (guardGuestReadOnly()) return;
         const emp = state.employees.find(e => e.id === empId);
         if (!emp) return;
         const items = emp.items || [];
@@ -4367,6 +4486,7 @@
       }
 
       async function shareEmployeeSummary(emp) {
+        if (guardGuestReadOnly()) return;
         const m = getEmployeeMetrics(emp);
         const lines = [
           (state.settings.formTitle || 'استمارة ذمة موظف'),
@@ -4497,6 +4617,7 @@
       }
 
       function openStockAdjustModal(catId) {
+        if (guardGuestReadOnly()) return;
         const cat = state.catalog.find(c => c.id === catId);
         if (!cat) return;
         openModal({
@@ -4534,6 +4655,7 @@
       }
 
       function openCatalogModal(catId) {
+        if (guardGuestReadOnly()) return;
         const existing = catId ? state.catalog.find(c => c.id === catId) : null;
         openModal({
           eyebrow: existing ? 'تعديل صنف' : 'صنف جديد',
@@ -4580,6 +4702,7 @@
       }
 
       function deleteCatalogItem(catId) {
+        if (guardGuestReadOnly()) return;
         const stats = computeCatalogStats();
         const cat = stats.list.find(c => c.id === catId);
         if (!cat) return;
@@ -4738,6 +4861,7 @@
 
         document.getElementById('invPrintBtn').onclick = () => openPrintPreview('inventory');
         document.getElementById('invNewCampaignBtn').onclick = () => {
+          if (guardGuestReadOnly()) return;
           openModal({
             title: 'بدء حملة جرد سنوي جديدة',
             bodyHtml:
@@ -4776,6 +4900,7 @@
         document.querySelectorAll('[data-inv-open]').forEach(b => { b.onclick = () => navigate('employee-detail', b.getAttribute('data-inv-open')); });
         document.querySelectorAll('[data-inv-set]').forEach(b => {
           b.onclick = () => {
+            if (guardGuestReadOnly()) return;
             const emp = state.employees.find(x => x.id === b.getAttribute('data-inv-emp'));
             const it = emp && emp.items.find(x => x.id === b.getAttribute('data-inv-it'));
             if (!it) return;
@@ -4908,7 +5033,7 @@
           '<section class="card stack">' +
             '<div><h2 class="section-title">الهوية المؤسسية والتقارير الرسمية</h2><p class="section-sub">تظهر في الترويسة وكافة تقارير PDF وشهادة براءة الذمة</p></div>' +
             '<div class="logo-upload-box">' +
-              '<div class="logo-preview">' + (safeLogo ? '<img src="' + safeLogo + '" alt="شعار الجهة" />' : getAppLogoSvg('set')) + '</div>' +
+              '<div class="logo-preview">' + (safeLogo ? '<img src="' + safeLogo + '" alt="شعار الجهة" />' : getAppLogoImgTag(DEFAULT_ORG_NAME, '', 'set')) + '</div>' +
               '<div class="stack-sm" style="flex:1;min-width:180px;">' +
                 '<input id="setLogoInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />' +
                 '<div class="flex-row" style="flex-wrap:wrap;">' +
@@ -4968,16 +5093,18 @@
           '</section>';
 
         const logoInput = document.getElementById('setLogoInput');
-        document.getElementById('setLogoPickBtn').onclick = () => logoInput.click();
+        document.getElementById('setLogoPickBtn').onclick = () => { if (guardGuestReadOnly()) return; logoInput.click(); };
         logoInput.onchange = () => {
+          if (guardGuestReadOnly()) return;
           const file = logoInput.files && logoInput.files[0];
           if (!file) return;
           handleLogoFile(file, (d) => { state.settings.logoDataUrl = d; saveState(); renderApp(); showSnackbar('تم تحديث الشعار.'); }, showSnackbar);
         };
         const rmLogo = document.getElementById('setLogoRemoveBtn');
-        if (rmLogo) rmLogo.onclick = () => { state.settings.logoDataUrl = ''; saveState(); renderApp(); showSnackbar('تمت إزالة الشعار.'); };
+        if (rmLogo) rmLogo.onclick = () => { if (guardGuestReadOnly()) return; state.settings.logoDataUrl = ''; saveState(); renderApp(); showSnackbar('تمت إزالة الشعار.'); };
 
         document.getElementById('setSaveIdentityBtn').onclick = () => {
+          if (guardGuestReadOnly()) return;
           state.settings.userName = document.getElementById('setUserName').value.trim() || state.settings.userName;
           state.settings.orgName = document.getElementById('setOrgName').value.trim() || state.settings.orgName;
           state.settings.deptName = document.getElementById('setDeptName').value.trim();
@@ -4996,15 +5123,15 @@
         document.getElementById('setAmoledBtn').onclick = () => { state.settings.amoledBlack = !state.settings.amoledBlack; applyTheme(); saveState(); renderSettings(); };
         document.getElementById('setPdfValBtn').onclick = () => { state.settings.showValuesInPdf = !state.settings.showValuesInPdf; saveState(); renderSettings(); };
 
-        document.getElementById('clearSampleBtn').onclick = () => confirmDialog('مسح البيانات', 'هل تريد مسح جميع الموظفين والأصناف؟', 'مسح', () => {
+        document.getElementById('clearSampleBtn').onclick = () => { if (guardGuestReadOnly()) return; confirmDialog('مسح البيانات', 'هل تريد مسح جميع الموظفين والأصناف؟', 'مسح', () => {
           state.employees = []; state.catalog = []; saveState(); navigate('dashboard'); showSnackbar('تم مسح البيانات.');
-        }, true);
+        }, true); };
 
-        document.getElementById('resetAppBtn').onclick = () => confirmDialog('إعادة تهيئة التطبيق', 'سيتم حذف كل البيانات والإعدادات والعودة لشاشة الترحيب.', 'إعادة التهيئة', () => {
+        document.getElementById('resetAppBtn').onclick = () => { if (guardGuestReadOnly()) return; confirmDialog('إعادة تهيئة التطبيق', 'سيتم حذف كل البيانات والإعدادات والعودة لشاشة الترحيب.', 'إعادة التهيئة', () => {
           try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
           state = { settings: createDefaultSettings(), employees: [], catalog: [], auditLog: [] };
           applyTheme(); renderOnboarding();
-        }, true);
+        }, true); };
       }
 
       /* =================================================================
@@ -5013,7 +5140,7 @@
       function buildPdfHeader(docTitle, isClearance) {
         const s = state.settings;
         const safeLogo = safeLogoUrl(s.logoDataUrl);
-        const logoHtml = safeLogo ? '<img class="pdf-logo" src="' + safeLogo + '" alt="شعار" />' : '<div class="pdf-logo">' + getAppLogoSvg('pdf') + '</div>';
+        const logoHtml = safeLogo ? '<img class="pdf-logo" src="' + safeLogo + '" alt="شعار" />' : getAppLogoImgTag(DEFAULT_ORG_NAME, 'pdf-logo', 'pdf');
         return '<header class="pdf-header">' +
           '<div class="pdf-header-brand">' + logoHtml +
             '<div><div class="pdf-org-name">' + escapeHtml(s.orgName || 'اسم الجهة') + '</div>' + (s.deptName ? '<div class="pdf-dept-name">' + escapeHtml(s.deptName) + '</div>' : '') + '</div></div>' +
@@ -5126,6 +5253,7 @@
       }
 
       function openEmployeesPrintOptionsModal() {
+        if (guardGuestReadOnly()) return;
         const depts = getUniqueDepartments();
         const filtered = getFilteredEmployees();
         openModal({
@@ -5153,6 +5281,7 @@
       }
 
       function openPrintPreview(mode, params) {
+        if (guardGuestReadOnly()) return;
         const html = buildReportHtml(mode, params || {});
         const titles = {
           employee: 'معاينة استمارة ذمة موظف (A4)',
@@ -5215,6 +5344,19 @@
         else if (ui.view === 'inventory') renderInventory();
         else if (ui.view === 'settings') renderSettings();
         else renderDashboard();
+        if (isGuestMode()) {
+          const vc = document.getElementById('viewContainer');
+          if (vc && !document.getElementById('guestModeBanner')) {
+            vc.insertAdjacentHTML('afterbegin',
+              '<div id="guestModeBanner" class="guest-banner">' +
+                '<span>وضع الضيف — للعرض فقط (لا يُسمح بالتعديل أو الحذف أو التصدير)</span>' +
+                '<button type="button" class="btn btn-outlined btn-sm" id="exitGuestModeBtn">خروج / تسجيل الدخول</button>' +
+              '</div>'
+            );
+            const eb = document.getElementById('exitGuestModeBtn');
+            if (eb) eb.onclick = exitGuestMode;
+          }
+        }
         renderDevContactCard();
       }
 
