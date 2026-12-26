@@ -1942,15 +1942,14 @@
           sigReceiverLabel: 'الموظف المستلم',
           sigCustodianLabel: 'مسؤول المخزن والعُهد',
           sigManagerLabel: 'مدير الإدارة / اللجنة المختصة',
-          defaultCapacity: 50,
+          defaultCapacity: null,
           currency: 'د.ع',
           showValuesInPdf: true,
           auditCampaign: 'الجرد السنوي ' + new Date().getFullYear(),
           theme: 'light',
           amoledBlack: false,
           motionScheme: 'expressive',
-          railCollapsed: false,
-          hasSampleData: false
+          railCollapsed: false
         };
       }
 
@@ -2241,191 +2240,60 @@
       }
 
       /* =================================================================
-         D. AUTHENTIC IRAQI DEMO DATASET: 50 IRAQI EMPLOYEES × 30 ITEMS = 1,500!
-         (Zero Saudi names — 100% authentic Iraqi names, IQ codes, 077/078/075)
+         D. 50 PRESET READY-MADE CUSTODY ITEMS (For Bulk Add Picker)
          ================================================================= */
-      function buildSampleData() {
-        const catalog = [
-          { id: 'cat_01', name: 'مكتب إداري تنفيذي', category: 'أثاث مكتبي', material: 'خشب مضغوط مع إطار معدني', unit: 'قطعة', warehouseQty: 24, reorderPoint: 10, unitPrice: 320000 },
-          { id: 'cat_02', name: 'كرسي دوار شبكي طبي', category: 'أثاث مكتبي', material: 'شبك مهوى وقاعدة كروم', unit: 'قطعة', warehouseQty: 22, reorderPoint: 10, unitPrice: 185000 },
-          { id: 'cat_03', name: 'خزانة ملفات معدنية 4 أدراج', category: 'أثاث مكتبي', material: 'فولاذ مطلي مقاوم للصدأ', unit: 'قطعة', warehouseQty: 18, reorderPoint: 8, unitPrice: 275000 },
-          { id: 'cat_04', name: 'كرسي مراجعين ثابت', category: 'أثاث مكتبي', material: 'إسفنج مكسو قماش وإطار حديد', unit: 'قطعة', warehouseQty: 36, reorderPoint: 15, unitPrice: 65000 },
-          { id: 'cat_05', name: 'منضدة اجتماعات صغيرة', category: 'أثاث مكتبي', material: 'خشب بلوط طبيعي', unit: 'قطعة', warehouseQty: 12, reorderPoint: 4, unitPrice: 410000 },
-          { id: 'cat_06', name: 'رف أرشيف حديدي 5 طبقات', category: 'أثاث مكتبي', material: 'حديد مجلفن حمولة عالية', unit: 'وحدة', warehouseQty: 16, reorderPoint: 6, unitPrice: 140000 },
-          { id: 'cat_07', name: 'حاسوب محمول Core i7', category: 'أجهزة تقنية', material: '16GB RAM / 512GB NVMe SSD', unit: 'جهاز', warehouseQty: 20, reorderPoint: 8, unitPrice: 1150000 },
-          { id: 'cat_08', name: 'حاسوب مكتبي متكامل Core i5', category: 'أجهزة تقنية', material: '16GB RAM / 1TB SSD', unit: 'جهاز', warehouseQty: 18, reorderPoint: 6, unitPrice: 820000 },
-          { id: 'cat_09', name: 'شاشة مكتبية 24 بوصة IPS', category: 'أجهزة تقنية', material: 'Full HD مع قاعدة متحركة', unit: 'جهاز', warehouseQty: 26, reorderPoint: 10, unitPrice: 215000 },
-          { id: 'cat_10', name: 'طابعة ليزرية شبكية', category: 'أجهزة تقنية', material: 'طباعة مزدوجة أبيض وأسود', unit: 'جهاز', warehouseQty: 14, reorderPoint: 5, unitPrice: 460000 },
-          { id: 'cat_11', name: 'ماسح ضوئي مكتبي A4', category: 'أجهزة تقنية', material: 'تغذية تلقائية عالية السرعة', unit: 'جهاز', warehouseQty: 14, reorderPoint: 5, unitPrice: 380000 },
-          { id: 'cat_12', name: 'جهاز عدم انقطاع الطاقة UPS', category: 'أجهزة تقنية', material: '1000VA موجة نقية', unit: 'جهاز', warehouseQty: 24, reorderPoint: 10, unitPrice: 145000 },
-          { id: 'cat_13', name: 'لوحة مفاتيح وماوس لاسلكي', category: 'ملحقات تقنية', material: 'مجموعة مكتبية احترافية', unit: 'طقم', warehouseQty: 45, reorderPoint: 15, unitPrice: 42000 },
-          { id: 'cat_14', name: 'ذاكرة خارجية 2TB', category: 'ملحقات تقنية', material: 'USB 3.2 مقاوم للصدمات', unit: 'قطعة', warehouseQty: 22, reorderPoint: 8, unitPrice: 115000 },
-          { id: 'cat_15', name: 'هاتف مكتبي شبكي IP Phone', category: 'اتصالات', material: 'شاشة رقمية مع سماعة HD', unit: 'جهاز', warehouseQty: 20, reorderPoint: 8, unitPrice: 98000 },
-          { id: 'cat_16', name: 'سماعة رأس للاجتماعات', category: 'اتصالات', material: 'عزل ضوضاء مع مايكروفون', unit: 'قطعة', warehouseQty: 24, reorderPoint: 10, unitPrice: 75000 },
-          { id: 'cat_17', name: 'جهاز موزع شبكة سويتش', category: 'اتصالات', material: '8 منافذ Gigabit معدني', unit: 'جهاز', warehouseQty: 16, reorderPoint: 6, unitPrice: 88000 },
-          { id: 'cat_18', name: 'راوتر إنترنت داخلي', category: 'اتصالات', material: 'Wi-Fi 6 مزدوج النطاق', unit: 'جهاز', warehouseQty: 15, reorderPoint: 5, unitPrice: 135000 },
-          { id: 'cat_19', name: 'مكيف سبليت جداري 2 طن', category: 'أجهزة كهربائية', material: 'انفرتر توفير طاقة', unit: 'وحدة', warehouseQty: 12, reorderPoint: 4, unitPrice: 780000 },
-          { id: 'cat_20', name: 'براد مياه مكتبي', category: 'أجهزة كهربائية', material: 'بارد وحار خزان ستيل', unit: 'جهاز', warehouseQty: 11, reorderPoint: 4, unitPrice: 195000 },
-          { id: 'cat_21', name: 'مدفأة كهربائية مكتبية', category: 'أجهزة كهربائية', material: 'سيراميك آمنة 2000 واط', unit: 'جهاز', warehouseQty: 18, reorderPoint: 6, unitPrice: 55000 },
-          { id: 'cat_22', name: 'مروحة عمودية مكتبية', category: 'أجهزة كهربائية', material: '16 بوصة محرك صامت', unit: 'جهاز', warehouseQty: 15, reorderPoint: 5, unitPrice: 60000 },
-          { id: 'cat_23', name: 'مشترك كهربائي محمي', category: 'أجهزة كهربائية', material: '6 منافذ مع قاطع أمان', unit: 'قطعة', warehouseQty: 58, reorderPoint: 20, unitPrice: 22000 },
-          { id: 'cat_24', name: 'سبورة بيضاء جدارية', category: 'مستلزمات مكتبية', material: 'مغناطيسية إطار ألمنيوم', unit: 'لوح', warehouseQty: 16, reorderPoint: 5, unitPrice: 92000 },
-          { id: 'cat_25', name: 'آلة تمزيق أوراق مكتبية', category: 'مستلزمات مكتبية', material: 'قص متقاطع 10 أوراق', unit: 'جهاز', warehouseQty: 14, reorderPoint: 4, unitPrice: 175000 },
-          { id: 'cat_26', name: 'مصباح مكتب LED', category: 'مستلزمات مكتبية', material: 'إضاءة قابلة للتعديل', unit: 'قطعة', warehouseQty: 28, reorderPoint: 10, unitPrice: 34000 },
-          { id: 'cat_27', name: 'خزنة حديدية صغيرة', category: 'أثاث مكتبي', material: 'قفل رقمي مع مفتاح احتياط', unit: 'قطعة', warehouseQty: 12, reorderPoint: 4, unitPrice: 290000 },
-          { id: 'cat_28', name: 'كاميرا ويب HD للاجتماعات', category: 'ملحقات تقنية', material: '1080p مع غطاء خصوصية', unit: 'قطعة', warehouseQty: 20, reorderPoint: 8, unitPrice: 68000 },
-          { id: 'cat_29', name: 'حقيبة حاسوب محمول مبطنة', category: 'ملحقات تقنية', material: 'مقاومة للماء قياس 15.6', unit: 'قطعة', warehouseQty: 26, reorderPoint: 10, unitPrice: 38000 },
-          { id: 'cat_30', name: 'آلة حاسبة مكتبية مالية', category: 'مستلزمات مكتبية', material: '12 خانة شاشة مائلة كبيرة', unit: 'قطعة', warehouseQty: 30, reorderPoint: 12, unitPrice: 18000 },
-          { id: 'cat_31', name: 'مطفأة حريق مكتبية CO2', category: 'السلامة والأمان', material: 'وزن 5 كغم معتمدة', unit: 'أسطوانة', warehouseQty: 18, reorderPoint: 8, unitPrice: 85000 },
-          { id: 'cat_32', name: 'حقيبة إسعافات أولية', category: 'السلامة والأمان', material: 'طقم مكتبي متكامل', unit: 'حقيبة', warehouseQty: 14, reorderPoint: 5, unitPrice: 48000 },
-          { id: 'cat_33', name: 'جهاز بصمة دوام وحضور', category: 'أجهزة تقنية', material: 'بصمة وبطاقة وشبكة LAN', unit: 'جهاز', warehouseQty: 12, reorderPoint: 3, unitPrice: 310000 },
-          { id: 'cat_34', name: 'حامل شاشة مفصلي', category: 'ملحقات تقنية', material: 'ذراع هيدروليكي مكتبي', unit: 'قطعة', warehouseQty: 16, reorderPoint: 6, unitPrice: 52000 },
-          { id: 'cat_35', name: 'ساعة جدارية رسمية', category: 'مستلزمات مكتبية', material: 'قياس 35 سم صامتة', unit: 'قطعة', warehouseQty: 18, reorderPoint: 5, unitPrice: 25000 },
-          { id: 'cat_36', name: 'دولاب حفظ مفاتيح جداري', category: 'السلامة والأمان', material: 'سعة 48 مفتاح بقفل', unit: 'قطعة', warehouseQty: 11, reorderPoint: 3, unitPrice: 64000 }
-        ];
-
-        /* 50 Authentic Iraqi Full Names (100% Iraqi families & naming conventions) */
-        const iraqiNames = [
-          'علي حسن كاظم الجبوري',
-          'زينب كريم جبار الساعدي',
-          'مصطفى جاسم محمد التميمي',
-          'نور الهدى قاسم عبد العاني',
-          'حيدر عادل حسين الدليمي',
-          'رسل صباح مهدي العبيدي',
-          'أحمد رضا طارق الخفاجي',
-          'مريم سعدون نوري الزبيدي',
-          'سجاد هادي علوان الموسوي',
-          'تبارك فاضل رشيد الربيعي',
-          'حسين علي محسن الكعبي',
-          'زهراء عباس شاكر المعموري',
-          'عمر خالد لطيف الشمري',
-          'فاطمة صادق جليل الخالدي',
-          'كرار محمد باقر الكناني',
-          'رقية نزار حامد الحسيني',
-          'منتظر رحيم عبد المالكي',
-          'آية عماد صبري العزاوي',
-          'محمد جواد كريم البغدادي',
-          'شهد رائد توفيق الموصلي',
-          'يوسف صلاح مجيد البصراوي',
-          'هبة سلام داود السامرائي',
-          'جعفر طالب هاشم النجفي',
-          'سرى وائل عبد الله الكربلائي',
-          'عبد الله محمود رشيد القيسي',
-          'دعاء باسم فرحان الخزرجي',
-          'رضا تحسين جاسم اللامي',
-          'إيمان حازم عطية الفلاحي',
-          'أمير شاكر كاظم الحجامي',
-          'ضحى عامر فؤاد الجنابي',
-          'مهدي حميد خلف الشويلي',
-          'نبأ وليد صبحي الآلوسي',
-          'قاسم نوري مزهر العتبي',
-          'رنا مهند سلمان البياتي',
-          'سيف الدين ضياء هادي التكريتي',
-          'بنين علي عبد الأمير الحكيم',
-          'ليث عمار عبد الرزاق الراوي',
-          'مروة طه إبراهيم الكبيسي',
-          'حسنين جواد حسين الشاهين',
-          'هديل غازي مجيد البديري',
-          'طارق عزيز نعمة السبعاوي',
-          'نرجس حيدر عبد الصاحب الفرطوسي',
-          'باسم ماجد خضير الحلفي',
-          'غدير سامي حمزة السوداني',
-          'أنس صباح نجم العجيلي',
-          'إسراء كمال لطفي الطائي',
-          'ذو الفقار رحمان عبد الدراجي',
-          'رغد ناصر عبيد المسعودي',
-          'علياء محمود هادي الصافي',
-          'سعدون جبار خلف المياحي'
-        ];
-
-        const departments = [
-          'الشؤون الإدارية',
-          'تقنية المعلومات',
-          'المالية والمحاسبة',
-          'الموارد البشرية',
-          'الشؤون القانونية',
-          'المخازن والموجودات',
-          'التخطيط والمتابعة',
-          'العلاقات والإعلام',
-          'الهندسة والصيانة',
-          'الرقابة والتدقيق الداخلي'
-        ];
-
-        const jobTitlesByDept = {
-          'الشؤون الإدارية': ['معاون مدير إداري', 'مسؤول شعبة الصادرة والواردة', 'كاتب إدارة أقدم', 'منسق إداري', 'مراقب خدمات'],
-          'تقنية المعلومات': ['مهندس شبكات', 'مطور أنظمة أول', 'أخصائي دعم فني', 'مسؤول قواعد بيانات', 'مهندس أمن معلومات'],
-          'المالية والمحاسبة': ['محاسب أقدم', 'أمين صندوق', 'مدقق صرفيات', 'محلل مالي', 'مسؤول رواتب'],
-          'الموارد البشرية': ['أخصائي موارد بشرية', 'مسؤول أضابير', 'منسق تدريب وتطوير', 'مراقب دوام', 'مسؤول ترفيعات'],
-          'الشؤون القانونية': ['مشاور قانوني', 'باحث قانوني أقدم', 'مسؤول عقود', 'ممثل قانوني', 'كاتب عدل إداري'],
-          'المخازن والموجودات': ['أمين مخزن رئيسي', 'مشرف عُهد ثابتة', 'مسؤول جرد سنوي', 'مأمور إدخال مخزني', 'مسؤول تجهيز'],
-          'التخطيط والمتابعة': ['رئيس باحثين', 'مخطط إحصائي', 'مسؤول متابعة مشاريع', 'محلل بيانات', 'منسق جودة'],
-          'العلاقات والإعلام': ['مسؤول إعلام واتصال', 'منسق بروتوكول', 'مصمم رقمي', 'مصور رسمي', 'محرر أخبار'],
-          'الهندسة والصيانة': ['مهندس كهرباء', 'مهندس تكييف وتبريد', 'فني صيانة عامة', 'مشرف بناية', 'مهندس مدني'],
-          'الرقابة والتدقيق الداخلي': ['مدقق داخلي أقدم', 'مراقب امتثال', 'مسؤول لجان تحقيقية', 'مدقق عقود', 'محلل مخاطر']
-        };
-
-        const prefixes = ['0770', '0771', '0780', '0781', '0750', '0790'];
-        const buildings = ['بناية الوزارة - الطابق الأول', 'بناية الوزارة - الطابق الثاني', 'بناية الوزارة - الطابق الثالث', 'ملحق الخدمات - جناح ب', 'المقر العام - الجناح الشرقي'];
-
-        const employees = [];
-        let itemSeq = 1;
-        const baseYear = new Date().getFullYear();
-
-        for (let i = 0; i < iraqiNames.length; i++) {
-          const dept = departments[i % departments.length];
-          const titles = jobTitlesByDept[dept];
-          const jobTitle = titles[Math.floor(i / departments.length) % titles.length];
-          const pfx = prefixes[i % prefixes.length];
-          const midNum = String(142 + ((i * 37) % 820)).padStart(3, '0');
-          const endNum = String(1100 + ((i * 193) % 8800)).padStart(4, '0');
-          const phone = pfx + midNum + endNum;
-          const empCode = 'IQ-' + String(1001 + i);
-
-          /* Exactly 30 distinct custody items per employee */
-          const items = [];
-          for (let j = 0; j < 30; j++) {
-            const cat = catalog[(j + (i * 3)) % catalog.length];
-            const seed = (i * 31 + j * 17) % 100;
-            const qty = (j === 3 || j === 22) ? ((seed % 3) + 1) : (j === 8 && i % 3 === 0 ? 2 : 1);
-            const condition = seed < 78 ? 'جيد' : (seed < 94 ? 'وسط' : 'تالف');
-
-            /* Clean demo state: all items verified (zero alert clutter on trial launch) */
-            const auditStatus = 'verified';
-            const lastAuditDate = new Date(baseYear, (i + j) % 10, 1 + ((i * 7 + j * 3) % 27)).toISOString();
-            const auditNote = '';
-
-            const serialTag = 'SN-' + baseYear + '-' + String(100 + i) + '-' + String(j + 1).padStart(2, '0');
-            items.push({
-              id: 'it_' + (itemSeq++),
-              itemName: cat.name,
-              material: cat.material,
-              qty: qty,
-              condition: condition,
-              unitPrice: cat.unitPrice,
-              auditStatus: auditStatus,
-              lastAuditDate: lastAuditDate,
-              auditNote: auditNote,
-              notes: j % 4 === 0 ? ('رقم تسلسلي: ' + serialTag) : (condition === 'تالف' ? 'مطلوب صيانة أو استبدال' : '')
-            });
-          }
-
-          employees.push({
-            id: 'emp_' + (i + 1),
-            name: iraqiNames[i],
-            empCode: empCode,
-            phone: phone,
-            dept: dept,
-            jobTitle: jobTitle,
-            capacity: 50,
-            cleared: false,
-            clearance: null,
-            notes: buildings[i % buildings.length],
-            items: items
-          });
-        }
-
-        return { catalog, employees };
-      }
+      const PRESET_CATALOG_ITEMS = [
+        { id: 'pre_01', name: 'مكتب إداري تنفيذي', category: 'أثاث مكتبي', material: 'خشب مضغوط مع إطار معدني', unit: 'قطعة', unitPrice: 320000 },
+        { id: 'pre_02', name: 'كرسي دوار شبكي طبي', category: 'أثاث مكتبي', material: 'شبك مهوى وقاعدة كروم', unit: 'قطعة', unitPrice: 185000 },
+        { id: 'pre_03', name: 'خزانة ملفات معدنية 4 أدراج', category: 'أثاث مكتبي', material: 'فولاذ مطلي مقاوم للصدأ', unit: 'قطعة', unitPrice: 275000 },
+        { id: 'pre_04', name: 'كرسي مراجعين ثابت', category: 'أثاث مكتبي', material: 'إسفنج مكسو قماش وإطار حديد', unit: 'قطعة', unitPrice: 65000 },
+        { id: 'pre_05', name: 'منضدة اجتماعات صغيرة', category: 'أثاث مكتبي', material: 'خشب بلوط طبيعي', unit: 'قطعة', unitPrice: 410000 },
+        { id: 'pre_06', name: 'رف أرشيف حديدي 5 طبقات', category: 'أثاث مكتبي', material: 'حديد مجلفن حمولة عالية', unit: 'وحدة', unitPrice: 140000 },
+        { id: 'pre_07', name: 'حاسوب محمول Core i7', category: 'أجهزة تقنية', material: '16GB RAM / 512GB NVMe SSD', unit: 'جهاز', unitPrice: 1150000 },
+        { id: 'pre_08', name: 'حاسوب مكتبي متكامل Core i5', category: 'أجهزة تقنية', material: '16GB RAM / 1TB SSD', unit: 'جهاز', unitPrice: 820000 },
+        { id: 'pre_09', name: 'شاشة مكتبية 24 بوصة IPS', category: 'أجهزة تقنية', material: 'Full HD مع قاعدة متحركة', unit: 'جهاز', unitPrice: 215000 },
+        { id: 'pre_10', name: 'طابعة ليزرية شبكية', category: 'أجهزة تقنية', material: 'طباعة مزدوجة أبيض وأسود', unit: 'جهاز', unitPrice: 460000 },
+        { id: 'pre_11', name: 'ماسح ضوئي مكتبي A4', category: 'أجهزة تقنية', material: 'تغذية تلقائية عالية السرعة', unit: 'جهاز', unitPrice: 380000 },
+        { id: 'pre_12', name: 'جهاز عدم انقطاع الطاقة UPS', category: 'أجهزة تقنية', material: '1000VA موجة نقية', unit: 'جهاز', unitPrice: 145000 },
+        { id: 'pre_13', name: 'لوحة مفاتيح وماوس لاسلكي', category: 'ملحقات تقنية', material: 'مجموعة مكتبية احترافية', unit: 'طقم', unitPrice: 42000 },
+        { id: 'pre_14', name: 'ذاكرة خارجية 2TB', category: 'ملحقات تقنية', material: 'USB 3.2 مقاوم للصدمات', unit: 'قطعة', unitPrice: 115000 },
+        { id: 'pre_15', name: 'هاتف مكتبي شبكي IP Phone', category: 'اتصالات', material: 'شاشة رقمية مع سماعة HD', unit: 'جهاز', unitPrice: 98000 },
+        { id: 'pre_16', name: 'سماعة رأس للاجتماعات', category: 'اتصالات', material: 'عزل ضوضاء مع مايكروفون', unit: 'قطعة', unitPrice: 75000 },
+        { id: 'pre_17', name: 'جهاز موزع شبكة سويتش', category: 'اتصالات', material: '8 منافذ Gigabit معدني', unit: 'جهاز', unitPrice: 88000 },
+        { id: 'pre_18', name: 'راوتر إنترنت داخلي', category: 'اتصالات', material: 'Wi-Fi 6 مزدوج النطاق', unit: 'جهاز', unitPrice: 135000 },
+        { id: 'pre_19', name: 'مكيف سبليت جداري 2 طن', category: 'أجهزة كهربائية', material: 'انفرتر توفير طاقة', unit: 'وحدة', unitPrice: 780000 },
+        { id: 'pre_20', name: 'براد مياه مكتبي', category: 'أجهزة كهربائية', material: 'بارد وحار خزان ستيل', unit: 'جهاز', unitPrice: 195000 },
+        { id: 'pre_21', name: 'مدفأة كهربائية مكتبية', category: 'أجهزة كهربائية', material: 'سيراميك آمنة 2000 واط', unit: 'جهاز', unitPrice: 55000 },
+        { id: 'pre_22', name: 'مروحة عمودية مكتبية', category: 'أجهزة كهربائية', material: '16 بوصة محرك صامت', unit: 'جهاز', unitPrice: 60000 },
+        { id: 'pre_23', name: 'مشترك كهربائي محمي', category: 'أجهزة كهربائية', material: '6 منافذ مع قاطع أمان', unit: 'قطعة', unitPrice: 22000 },
+        { id: 'pre_24', name: 'سبورة بيضاء جدارية', category: 'مستلزمات مكتبية', material: 'مغناطيسية إطار ألمنيوم', unit: 'لوح', unitPrice: 92000 },
+        { id: 'pre_25', name: 'آلة تمزيق أوراق مكتبية', category: 'مستلزمات مكتبية', material: 'قص متقاطع 10 أوراق', unit: 'جهاز', unitPrice: 175000 },
+        { id: 'pre_26', name: 'مصباح مكتب LED', category: 'مستلزمات مكتبية', material: 'إضاءة قابلة للتعديل', unit: 'قطعة', unitPrice: 34000 },
+        { id: 'pre_27', name: 'خزنة حديدية صغيرة', category: 'أثاث مكتبي', material: 'قفل رقمي مع مفتاح احتياط', unit: 'قطعة', unitPrice: 290000 },
+        { id: 'pre_28', name: 'كاميرا ويب HD للاجتماعات', category: 'ملحقات تقنية', material: '1080p مع غطاء خصوصية', unit: 'قطعة', unitPrice: 68000 },
+        { id: 'pre_29', name: 'حقيبة حاسوب محمول مبطنة', category: 'ملحقات تقنية', material: 'مقاومة للماء قياس 15.6', unit: 'قطعة', unitPrice: 38000 },
+        { id: 'pre_30', name: 'آلة حاسبة مكتبية مالية', category: 'مستلزمات مكتبية', material: '12 خانة شاشة مائلة كبيرة', unit: 'قطعة', unitPrice: 18000 },
+        { id: 'pre_31', name: 'مطفأة حريق مكتبية CO2', category: 'السلامة والأمان', material: 'وزن 5 كغم معتمدة', unit: 'أسطوانة', unitPrice: 85000 },
+        { id: 'pre_32', name: 'حقيبة إسعافات أولية', category: 'السلامة والأمان', material: 'طقم مكتبي متكامل', unit: 'حقيبة', unitPrice: 48000 },
+        { id: 'pre_33', name: 'جهاز بصمة دوام وحضور', category: 'أجهزة تقنية', material: 'بصمة وبطاقة وشبكة LAN', unit: 'جهاز', unitPrice: 310000 },
+        { id: 'pre_34', name: 'حامل شاشة مفصلي', category: 'ملحقات تقنية', material: 'ذراع هيدروليكي مكتبي', unit: 'قطعة', unitPrice: 52000 },
+        { id: 'pre_35', name: 'ساعة جدارية رسمية', category: 'مستلزمات مكتبية', material: 'قياس 35 سم صامتة', unit: 'قطعة', unitPrice: 25000 },
+        { id: 'pre_36', name: 'دولاب حفظ مفاتيح جداري', category: 'السلامة والأمان', material: 'سعة 48 مفتاح بقفل', unit: 'قطعة', unitPrice: 64000 },
+        { id: 'pre_37', name: 'جهاز عرض ضوئي بروجكتر', category: 'أجهزة تقنية', material: 'Full HD إضاءة عالية', unit: 'جهاز', unitPrice: 680000 },
+        { id: 'pre_38', name: 'شاشة عرض جدارية قابلة للطي', category: 'مستلزمات مكتبية', material: 'قياس 100 بوصة يدوية', unit: 'قطعة', unitPrice: 120000 },
+        { id: 'pre_39', name: 'طابعة بطاقات هوية بلاستيكية', category: 'أجهزة تقنية', material: 'طباعة ملونة على الوجهين', unit: 'جهاز', unitPrice: 1450000 },
+        { id: 'pre_40', name: 'كابسة أوراق مكتبية ثقيلة', category: 'مستلزمات مكتبية', material: 'معدنية قدرتها 100 ورقة', unit: 'قطعة', unitPrice: 28000 },
+        { id: 'pre_41', name: 'خرامة ورق مكتبية معدنية', category: 'مستلزمات مكتبية', material: 'معدنية ثنائية الثقوب', unit: 'قطعة', unitPrice: 19000 },
+        { id: 'pre_42', name: 'قاطعة أوراق مكتبية A4', category: 'مستلزمات مكتبية', material: 'شفرة فولاذية مع مقياس', unit: 'قطعة', unitPrice: 45000 },
+        { id: 'pre_43', name: 'جهاز تغليف حراري للوثائق', category: 'مستلزمات مكتبية', material: 'قياس A4 / A3 سريع التسخين', unit: 'جهاز', unitPrice: 72000 },
+        { id: 'pre_44', name: 'آلة تسليك وتجليد ملفات', category: 'مستلزمات مكتبية', material: 'حلقات بلاستيكية ومعدنية', unit: 'جهاز', unitPrice: 110000 },
+        { id: 'pre_45', name: 'غلاية مياه كهربائية مكتبية', category: 'أجهزة كهربائية', material: 'ستانلس ستيل 1.7 لتر', unit: 'جهاز', unitPrice: 32000 },
+        { id: 'pre_46', name: 'ثلاجة مكتبية صغيرة', category: 'أجهزة كهربائية', material: 'سعة 90 لتر اقتصادية', unit: 'جهاز', unitPrice: 210000 },
+        { id: 'pre_47', name: 'مكنسة كهربائية مكتبية', category: 'أجهزة كهربائية', material: 'شفط جاف ورطب صامتة', unit: 'جهاز', unitPrice: 140000 },
+        { id: 'pre_48', name: 'منظم ملفات وحافظة مستندات', category: 'مستلزمات مكتبية', material: 'معدني شبكي متعدد الطبقات', unit: 'قطعة', unitPrice: 24000 },
+        { id: 'pre_49', name: 'ستارة مكتبية رول', category: 'أثاث مكتبي', material: 'عازلة للضوء والحرارة', unit: 'قطعة', unitPrice: 55000 },
+        { id: 'pre_50', name: 'سلة مهملات مكتبية معدنية', category: 'مستلزمات مكتبية', material: 'مقاومة للصدأ مع غطاء', unit: 'قطعة', unitPrice: 16000 }
+      ];
 
       /* =================================================================
          E. STATE, MIGRATION & PERSISTENCE (QuotaExceededError Safe)
@@ -2556,10 +2424,8 @@
         return state.catalog.find(c => normalizeArabic(c.name) === n) || null;
       }
 
-      function getEmployeeCapacity(emp) {
-        if (emp && typeof emp.capacity === 'number' && emp.capacity > 0) return emp.capacity;
-        const def = state.settings.defaultCapacity;
-        return (typeof def === 'number' && def > 0) ? def : null;
+      function getEmployeeCapacity() {
+        return null;
       }
 
       function getItemValue(it) {
@@ -3140,7 +3006,7 @@
       }
 
       /* =================================================================
-         K. ONBOARDING (1-Click Launch with 50 Iraqi Employees × 30 Items)
+         K. ONBOARDING (Direct Login Setup)
          ================================================================= */
       function renderOnboarding() {
         const root = document.getElementById('onboardingRoot');
@@ -3179,8 +3045,7 @@
               '</div>' +
             '</div>' +
             '<div class="stack-sm">' +
-              '<button type="button" class="btn btn-filled btn-lg w-full" id="obStartSampleBtn">' + iconSvg('users') + '<span>النسخة التجريبية</span></button>' +
-              '<button type="button" class="btn btn-outlined w-full" id="obStartEmptyBtn">البدء ببيانات فارغة</button>' +
+              '<button type="button" class="btn btn-filled btn-lg w-full" id="obStartEmptyBtn">تسجيل الدخول</button>' +
             '</div>' +
           '</div>';
 
@@ -3205,7 +3070,7 @@
           logoInput.value = '';
         };
 
-        function finish(withSample) {
+        function finish() {
           const userName = document.getElementById('obUserName').value.trim() || 'مسؤول العُهد والموجودات';
           const orgName = document.getElementById('obOrgName').value.trim() || 'دائرة الشؤون الإدارية والمالية';
           const deptName = document.getElementById('obDeptName').value.trim();
@@ -3217,29 +3082,20 @@
           state.settings.deptName = deptName;
           state.settings.currency = currency;
           state.settings.logoDataUrl = ui.tempOnboardingLogo || '';
-          state.settings.hasSampleData = withSample;
 
-          if (withSample) {
-            const sample = buildSampleData();
-            state.catalog = sample.catalog;
-            state.employees = sample.employees;
-            logAudit('تهيئة', 'تحميل النسخة التجريبية: 50 موظفاً عراقياً (30 مادة لكل موظف)');
-          } else {
-            state.catalog = [];
-            state.employees = [];
-            logAudit('تهيئة', 'بدء النظام من الصفر للجهة: ' + orgName);
-          }
+          state.catalog = [];
+          state.employees = [];
+          logAudit('تهيئة', 'تسجيل الدخول وتهيئة النظام للجهة: ' + orgName);
           ui.tempOnboardingLogo = '';
           saveState();
           root.classList.add('hidden');
           document.getElementById('appShell').classList.remove('hidden');
           haptic('confirm');
           navigate('dashboard');
-          showSnackbar('تم تجهيز النظام بنجاح.');
+          showSnackbar('تم تسجيل الدخول وتجهيز النظام بنجاح.');
         }
 
-        document.getElementById('obStartSampleBtn').onclick = () => finish(true);
-        document.getElementById('obStartEmptyBtn').onclick = () => finish(false);
+        document.getElementById('obStartEmptyBtn').onclick = finish;
       }
 
       /* =================================================================
@@ -3332,7 +3188,7 @@
           '<section class="hub-hero ex-enter" style="--i:0">' +
             '<svg class="hub-hero-deco shape-spin-slow" viewBox="-1.05 -1.05 2.1 2.1" aria-hidden="true"><path d="' + getM3ShapePath('cookie12') + '"/></svg>' +
             '<div class="hub-hero-content">' +
-              '<div class="eyebrow" style="color:var(--on-primary-container);opacity:0.82;">إجمالي عدد القطع الكلي (بالذمم + المخزن)</div>' +
+              '<div class="eyebrow" style="color:var(--on-primary-container);opacity:0.82;">إجمالي عدد القطع الكلي</div>' +
               '<div class="numeral-large digit-roll-in">' + formatNumber(catStats.totalOwnedPieces) + ' <span style="font-size:0.46em;font-weight:700;opacity:0.82;">قطعة</span></div>' +
               '<div class="hub-hero-meta">' +
                 '<span class="badge" style="background:rgba(255,255,255,0.68);color:#00201c;">' + iconSvg('users', 'icon-xs') + ' بالذمم: ' + formatNumber(catStats.totalDistributedPieces) + ' قطعة</span>' +
@@ -3553,7 +3409,7 @@
                   '<progress class="m3-progress ' + progressTone + '" max="100" value="' + (emp.cleared ? 100 : m.auditPct) + '" aria-label="نسبة الجرد السنوي"></progress>' +
                   '<div class="flex-between text-xs text-muted">' +
                     '<span>الجرد السنوي: <strong class="tabular">' + (emp.cleared ? 'مُخلّى' : formatNumber(m.verifiedCount) + '/' + formatNumber(m.recordsCount)) + '</strong></span>' +
-                    '<span class="tabular">' + (m.cap ? 'السعة <span class="ltr-iso">' + formatNumber(m.fillPct) + '%</span>' : 'مفتوحة') + '</span>' +
+                    '<span class="tabular">السعة: مفتوحة (' + formatNumber(m.recordsCount) + ')</span>' +
                   '</div>' +
                 '</div>' +
                 '<div class="emp-card-footer">' +
@@ -3653,7 +3509,6 @@
       function openEmployeeModal(empId) {
         const existing = empId ? state.employees.find(e => e.id === empId) : null;
         const depts = getUniqueDepartments();
-        const defCapText = state.settings.defaultCapacity ? formatNumber(state.settings.defaultCapacity) : 'غير محدود';
 
         openModal({
           eyebrow: existing ? 'تعديل بطاقة الموظف' : 'بطاقة موظف جديدة',
@@ -3666,7 +3521,6 @@
               '<div class="field"><label for="empPhoneF">رقم الهاتف للتواصل (اختياري)</label><input id="empPhoneF" class="input ltr-iso" type="tel" value="' + escapeHtml(existing ? (existing.phone || '') : '') + '" placeholder="مثال: 07701234567" /></div>' +
               '<div class="field"><label for="empDeptF">الإدارة / القسم</label><input id="empDeptF" class="input" type="text" list="deptSuggestions" value="' + escapeHtml(existing ? existing.dept : '') + '" placeholder="مثال: الشؤون الإدارية" /><datalist id="deptSuggestions">' + depts.map(d => '<option value="' + escapeHtml(d) + '"></option>').join('') + '</datalist></div>' +
               '<div class="field"><label for="empJobF">المسمى الوظيفي</label><input id="empJobF" class="input" type="text" value="' + escapeHtml(existing ? (existing.jobTitle || '') : '') + '" placeholder="اختياري" /></div>' +
-              '<div class="field" style="grid-column:1 / -1;"><label for="empCapF">سعة مخصصة لعدد السجلات (اختياري)</label><input id="empCapF" class="input" type="number" min="1" max="5000" value="' + (existing && existing.capacity ? existing.capacity : '') + '" placeholder="اتركه فارغاً للافتراضي (' + escapeHtml(defCapText) + ')" /></div>' +
               '<div class="field" style="grid-column:1 / -1;"><label for="empNotesF">ملاحظات / موقع المكتب</label><textarea id="empNotesF" class="textarea" placeholder="بناية الدائرة، الطابق، رقم الغرفة...">' + escapeHtml(existing ? (existing.notes || '') : '') + '</textarea></div>' +
             '</div>' +
             '<div id="empFormErr" class="field-err hidden"></div>',
@@ -3693,22 +3547,15 @@
               const phone = document.getElementById('empPhoneF').value.trim();
               const dept = document.getElementById('empDeptF').value.trim();
               const jobTitle = document.getElementById('empJobF').value.trim();
-              const capRaw = document.getElementById('empCapF').value.trim();
               const notes = document.getElementById('empNotesF').value.trim();
               const errEl = document.getElementById('empFormErr');
               if (!name) { errEl.textContent = 'يُرجى إدخال اسم الموظف.'; errEl.classList.remove('hidden'); return; }
-              let capacity = null;
-              if (capRaw !== '') {
-                const n = parseInt(capRaw, 10);
-                if (!Number.isFinite(n) || n < 1) { errEl.textContent = 'السعة يجب أن تكون رقماً موجباً.'; errEl.classList.remove('hidden'); return; }
-                capacity = n;
-              }
               if (existing) {
-                Object.assign(existing, { name, empCode, phone, dept, jobTitle, capacity, notes });
+                Object.assign(existing, { name, empCode, phone, dept, jobTitle, capacity: null, notes });
                 logAudit('تعديل', 'تعديل بيانات الموظف: ' + name + (empCode ? ' (' + empCode + ')' : ''));
                 showSnackbar('تم تحديث بيانات الموظف.');
               } else {
-                state.employees.unshift(normalizeEmployeeSchema({ id: uid('emp'), name, empCode, phone, dept, jobTitle, capacity, notes, items: [] }));
+                state.employees.unshift(normalizeEmployeeSchema({ id: uid('emp'), name, empCode, phone, dept, jobTitle, capacity: null, notes, items: [] }));
                 logAudit('إضافة', 'إضافة موظف جديد: ' + name + (dept ? ' (' + dept + ')' : ''));
                 showSnackbar('تمت إضافة الموظف ' + name);
               }
@@ -3860,7 +3707,7 @@
             '</div>' +
 
             '<div class="emp-hero-stats">' +
-              '<div class="mini-stat"><span class="mini-stat-lbl">السجلات / السعة</span><span class="mini-stat-val"><span class="ltr-iso">' + formatNumber(m.recordsCount) + (m.cap ? ' / ' + formatNumber(m.cap) : '') + '</span></span></div>' +
+              '<div class="mini-stat"><span class="mini-stat-lbl">السجلات / السعة</span><span class="mini-stat-val"><span class="ltr-iso">' + formatNumber(m.recordsCount) + '</span> <span style="font-size:0.75rem;color:var(--on-surface-variant);">/ مفتوحة</span></span></div>' +
               '<div class="mini-stat"><span class="mini-stat-lbl">إجمالي القطع</span><span class="mini-stat-val">' + formatNumber(m.piecesCount) + '</span></div>' +
               '<div class="mini-stat"><span class="mini-stat-lbl">القيمة المالية التقديرية</span><span class="mini-stat-val" style="color:var(--primary);">' + escapeHtml(formatMoneyCompact(m.totalValue)) + '</span></div>' +
               '<div class="mini-stat"><span class="mini-stat-lbl">نسبة الجرد السنوي</span><span class="mini-stat-val" style="color:' + (m.missingCount > 0 ? 'var(--error)' : 'var(--positive)') + ';"><span class="ltr-iso">' + formatNumber(m.auditPct) + '%</span></span></div>' +
@@ -4168,31 +4015,73 @@
         });
       }
 
-      /* BULK ADD MULTIPLE ITEMS MODAL */
+      /* BULK ADD MULTIPLE ITEMS MODAL (50 Ready-Made Preset Items + Per-Item Condition) */
       function openBulkAddModal(empId) {
         const emp = state.employees.find(e => e.id === empId);
         if (!emp) return;
         let query = '';
-        const picked = new Map(); // catId -> qty
+        let defaultCond = 'جيد';
+        const picked = new Map(); // id -> { qty, condition }
+        const draftState = new Map(); // id -> { qty, condition }
+
+        /* Merge user catalog items with the 50 ready-made preset items (no duplicates) */
+        const allItems = [];
+        const seenNorm = new Set();
+        state.catalog.forEach(c => {
+          const norm = normalizeArabic(c.name);
+          if (norm) seenNorm.add(norm);
+          allItems.push({
+            id: c.id, name: c.name, category: c.category || '', material: c.material || '',
+            unitPrice: Number(c.unitPrice) || 0, warehouseQty: Number(c.warehouseQty) || 0, inCatalog: true
+          });
+        });
+        PRESET_CATALOG_ITEMS.forEach(p => {
+          const norm = normalizeArabic(p.name);
+          if (seenNorm.has(norm)) return;
+          seenNorm.add(norm);
+          allItems.push({
+            id: p.id, name: p.name, category: p.category || '', material: p.material || '',
+            unitPrice: Number(p.unitPrice) || 0, warehouseQty: null, inCatalog: false
+          });
+        });
+
+        function getDraft(id) {
+          if (!draftState.has(id)) draftState.set(id, { qty: 1, condition: defaultCond });
+          return draftState.get(id);
+        }
+
+        function syncFooter() {
+          const cntEl = document.getElementById('bulkSaveCount');
+          const btnEl = document.getElementById('bulkSaveBtn');
+          if (cntEl) cntEl.textContent = formatNumber(picked.size);
+          if (btnEl) btnEl.disabled = picked.size === 0;
+        }
 
         function renderList(host) {
           const q = normalizeArabic(query);
-          const list = state.catalog.filter(c => !q || normalizeArabic(c.name + ' ' + c.category + ' ' + c.material).includes(q));
+          const list = allItems.filter(c => !q || normalizeArabic(c.name + ' ' + c.category + ' ' + c.material).includes(q));
           host.innerHTML = list.length === 0
             ? '<div class="empty-state" style="padding:18px;">لا توجد أصناف مطابقة.</div>'
             : list.map(c => {
                 const isChk = picked.has(c.id);
-                const qtyVal = isChk ? picked.get(c.id) : 1;
+                const d = isChk ? picked.get(c.id) : getDraft(c.id);
+                const subText = c.inCatalog
+                  ? ('بالمخزن: <strong>' + formatNumber(c.warehouseQty) + '</strong> · ' + escapeHtml(formatCurrency(c.unitPrice)))
+                  : (escapeHtml(c.category || 'مادة جاهزة') + ' · ' + escapeHtml(formatCurrency(c.unitPrice)));
                 return '<div class="bulk-picker-row' + (isChk ? ' is-checked' : '') + '">' +
                   '<input type="checkbox" class="item-checkbox" style="margin:0;" data-bchk="' + escapeHtml(c.id) + '"' + (isChk ? ' checked' : '') + ' />' +
                   getItemIconSvg(c.name, 'is-sm') +
                   '<div style="flex:1;min-width:140px;">' +
                     '<div class="font-bold text-sm">' + escapeHtml(c.name) + '</div>' +
-                    '<div class="text-xs text-muted">بالمخزن: <strong>' + formatNumber(c.warehouseQty) + '</strong> · ' + escapeHtml(formatCurrency(c.unitPrice)) + '</div>' +
+                    '<div class="text-xs text-muted">' + subText + '</div>' +
                   '</div>' +
-                  '<div class="flex-row" style="gap:6px;">' +
-                    '<label class="text-xs">العدد:</label>' +
-                    '<input type="number" min="1" value="' + qtyVal + '" data-bqty="' + escapeHtml(c.id) + '" class="input" style="width:74px;min-height:38px;padding:4px 8px;text-align:center;" />' +
+                  '<div class="flex-row" style="gap:6px;flex-wrap:wrap;">' +
+                    '<select data-bcond="' + escapeHtml(c.id) + '" class="select-compact" style="min-height:38px;padding:4px 8px;min-width:96px;" aria-label="حالة ' + escapeHtml(c.name) + '">' +
+                      '<option value="جيد"' + (d.condition === 'جيد' ? ' selected' : '') + '>جيد</option>' +
+                      '<option value="وسط"' + (d.condition === 'وسط' ? ' selected' : '') + '>وسط</option>' +
+                      '<option value="تالف"' + (d.condition === 'تالف' ? ' selected' : '') + '>تالف</option>' +
+                    '</select>' +
+                    '<input type="number" min="1" value="' + d.qty + '" data-bqty="' + escapeHtml(c.id) + '" class="input" style="width:66px;min-height:38px;padding:4px 8px;text-align:center;" aria-label="عدد ' + escapeHtml(c.name) + '" />' +
                   '</div>' +
                 '</div>';
               }).join('');
@@ -4200,32 +4089,53 @@
           host.querySelectorAll('[data-bchk]').forEach(cb => {
             cb.onchange = () => {
               const id = cb.getAttribute('data-bchk');
+              const d = getDraft(id);
               const qEl = host.querySelector('[data-bqty="' + id + '"]');
-              const qv = Math.max(1, parseInt(qEl ? qEl.value : '1', 10) || 1);
-              if (cb.checked) picked.set(id, qv); else picked.delete(id);
+              const cEl = host.querySelector('[data-bcond="' + id + '"]');
+              d.qty = Math.max(1, parseInt(qEl ? qEl.value : String(d.qty), 10) || 1);
+              d.condition = cEl ? cEl.value : d.condition;
+              if (cb.checked) picked.set(id, { qty: d.qty, condition: d.condition });
+              else picked.delete(id);
               cb.closest('.bulk-picker-row').classList.toggle('is-checked', cb.checked);
-              document.getElementById('bulkSaveCount').textContent = formatNumber(picked.size);
-              document.getElementById('bulkSaveBtn').disabled = picked.size === 0;
+              syncFooter();
             };
           });
           host.querySelectorAll('[data-bqty]').forEach(inp => {
             inp.oninput = () => {
               const id = inp.getAttribute('data-bqty');
-              if (picked.has(id)) picked.set(id, Math.max(1, parseInt(inp.value, 10) || 1));
+              const v = Math.max(1, parseInt(inp.value, 10) || 1);
+              getDraft(id).qty = v;
+              if (picked.has(id)) picked.get(id).qty = v;
+            };
+          });
+          host.querySelectorAll('[data-bcond]').forEach(sel => {
+            sel.onchange = () => {
+              const id = sel.getAttribute('data-bcond');
+              const v = sel.value;
+              getDraft(id).condition = v;
+              if (picked.has(id)) picked.get(id).condition = v;
             };
           });
         }
 
         openModal({
-          eyebrow: 'إجراء دفعة واحدة',
+          eyebrow: 'إجراء دفعة واحدة · ' + formatNumber(allItems.length) + ' مادة جاهزة',
           title: 'إضافة عدة مواد لذمة ' + emp.name,
           wide: true,
           bodyHtml:
-            '<div class="search-bar" style="min-height:48px;">' + iconSvg('search') + '<input id="bulkSearchF" type="search" placeholder="ابحث في دليل الأصناف..." autofocus /></div>' +
-            '<div class="flex-between text-sm">' +
+            '<div class="search-bar" style="min-height:48px;">' + iconSvg('search') + '<input id="bulkSearchF" type="search" placeholder="ابحث في قائمة الـ ' + formatNumber(allItems.length) + ' مادة..." autofocus /></div>' +
+            '<div class="flex-between text-sm" style="flex-wrap:wrap;gap:8px;">' +
               '<label class="flex-row" style="font-weight:700;cursor:pointer;"><input type="checkbox" id="bulkDeductChk" checked style="width:18px;height:18px;accent-color:var(--primary);" /> خصم الكميات تلقائياً من رصيد المخزن</label>' +
-              '<select id="bulkCondF" class="select-compact" style="min-height:38px;"><option value="جيد">الحالة: جيد</option><option value="وسط">الحالة: وسط</option></select>' +
+              '<div class="flex-row" style="gap:6px;">' +
+                '<select id="bulkCondF" class="select-compact" style="min-height:38px;" aria-label="الحالة الافتراضية">' +
+                  '<option value="جيد">افتراضي: جيد</option>' +
+                  '<option value="وسط">افتراضي: وسط</option>' +
+                  '<option value="تالف">افتراضي: تالف</option>' +
+                '</select>' +
+                '<button type="button" class="btn btn-tonal btn-sm" id="bulkSelectAllBtn">تحديد الكل</button>' +
+              '</div>' +
             '</div>' +
+            '<div class="text-xs text-muted" style="margin-top:-4px;">ضع علامة صح على كل مادة مطلوبة، ويمكنك تعديل الحالة (جيد / وسط / تالف) والعدد لكل مادة على حدة.</div>' +
             '<div id="bulkListHost" class="bulk-picker-list"></div>',
           footerHtml:
             '<button type="button" class="btn btn-text" id="bulkCancelBtn">إلغاء</button>' +
@@ -4234,19 +4144,44 @@
             const host = document.getElementById('bulkListHost');
             renderList(host);
             document.getElementById('bulkSearchF').oninput = e => { query = e.target.value; renderList(host); };
+            document.getElementById('bulkCondF').onchange = e => {
+              defaultCond = e.target.value;
+              allItems.forEach(c => {
+                if (!picked.has(c.id)) {
+                  const d = getDraft(c.id);
+                  d.condition = defaultCond;
+                }
+              });
+              renderList(host);
+            };
+            document.getElementById('bulkSelectAllBtn').onclick = () => {
+              const q = normalizeArabic(query);
+              const visible = allItems.filter(c => !q || normalizeArabic(c.name + ' ' + c.category + ' ' + c.material).includes(q));
+              const allSelected = visible.length > 0 && visible.every(c => picked.has(c.id));
+              visible.forEach(c => {
+                if (allSelected) {
+                  picked.delete(c.id);
+                } else {
+                  const d = getDraft(c.id);
+                  picked.set(c.id, { qty: d.qty, condition: d.condition });
+                }
+              });
+              document.getElementById('bulkSelectAllBtn').textContent = allSelected ? 'تحديد الكل' : 'إلغاء تحديد الكل';
+              renderList(host);
+              syncFooter();
+            };
             document.getElementById('bulkCancelBtn').onclick = closeModal;
             document.getElementById('bulkSaveBtn').onclick = () => {
-              const cond = document.getElementById('bulkCondF').value;
               const deduct = document.getElementById('bulkDeductChk').checked;
               let added = 0;
-              picked.forEach((qty, catId) => {
-                const cat = state.catalog.find(c => c.id === catId);
-                if (!cat) return;
+              picked.forEach((info, itemId) => {
+                const item = allItems.find(c => c.id === itemId);
+                if (!item) return;
                 emp.items.push(normalizeItemSchema({
-                  id: uid('it'), itemName: cat.name, material: cat.material || '', qty,
-                  unitPrice: Number(cat.unitPrice) || 0, condition: cond, auditStatus: 'pending', lastAuditDate: null, notes: ''
+                  id: uid('it'), itemName: item.name, material: item.material || '', qty: info.qty,
+                  unitPrice: Number(item.unitPrice) || 0, condition: info.condition || 'جيد', auditStatus: 'pending', lastAuditDate: null, notes: ''
                 }));
-                if (deduct) adjustWarehouseStock(cat.name, -qty);
+                if (deduct && item.inCatalog) adjustWarehouseStock(item.name, -info.qty);
                 added++;
               });
               logAudit('إضافة دفعة', 'إضافة ' + added + ' مواد دفعة واحدة إلى ذمة "' + emp.name + '"');
@@ -4956,7 +4891,7 @@
       }
 
       /* =================================================================
-         S. SETTINGS (Identity, Currency, Motion Scheme, AMOLED, 50x30 Demo)
+         S. SETTINGS (Identity, Currency, Motion Scheme, AMOLED)
          ================================================================= */
       function renderSettings() {
         const s = state.settings;
@@ -4968,7 +4903,6 @@
               renderShapeAvatar({ shape: 'cookie12', tone: 'solid', size: 54, icon: 'settings' }) +
               '<div><h2 style="margin:0;font-size:1.18rem;font-weight:800;">' + escapeHtml(s.orgName) + '</h2><div class="text-sm" style="opacity:0.86;">' + escapeHtml(s.userName) + ' · ' + formatNumber(state.employees.length) + ' موظف · ' + formatNumber(state.catalog.length) + ' صنف</div></div>' +
             '</div>' +
-            '<button type="button" class="btn btn-filled btn-sm" id="setLoadIraqiDemoBtn">' + iconSvg('refresh', 'icon-sm') + '<span>إعادة تحميل النسخة التجريبية (50×30)</span></button>' +
           '</section>' +
 
           '<section class="card stack">' +
@@ -5061,18 +4995,6 @@
         document.querySelectorAll('[data-set-motion]').forEach(b => { b.onclick = () => { state.settings.motionScheme = b.getAttribute('data-set-motion'); applyTheme(); saveState(); renderSettings(); }; });
         document.getElementById('setAmoledBtn').onclick = () => { state.settings.amoledBlack = !state.settings.amoledBlack; applyTheme(); saveState(); renderSettings(); };
         document.getElementById('setPdfValBtn').onclick = () => { state.settings.showValuesInPdf = !state.settings.showValuesInPdf; saveState(); renderSettings(); };
-
-        document.getElementById('setLoadIraqiDemoBtn').onclick = () => {
-          confirmDialog('تحميل النسخة التجريبية العراقية', 'سيتم استبدال البيانات الحالية بـ 50 موظفاً عراقياً ولكل موظف 30 مادة (1,500 سجل عُهدة) مع أرصدة مخزن وأسعار بالدينار العراقي وحالات جرد جاهزة.', 'تحميل الآن', () => {
-            const sample = buildSampleData();
-            state.catalog = sample.catalog;
-            state.employees = sample.employees;
-            state.settings.currency = 'د.ع';
-            state.settings.hasSampleData = true;
-            logAudit('تهيئة', 'تحميل النسخة التجريبية: 50 موظفاً عراقياً × 30 مادة (1,500 سجل)');
-            saveState(); navigate('dashboard'); showSnackbar('تم تحميل 50 موظفاً عراقياً × 30 مادة بنجاح!');
-          });
-        };
 
         document.getElementById('clearSampleBtn').onclick = () => confirmDialog('مسح البيانات', 'هل تريد مسح جميع الموظفين والأصناف؟', 'مسح', () => {
           state.employees = []; state.catalog = []; saveState(); navigate('dashboard'); showSnackbar('تم مسح البيانات.');
@@ -5336,7 +5258,7 @@
           window.visualViewport.addEventListener('resize', syncKb);
         }
 
-        /* If first launch or empty v2 without setup: show onboarding with 1-click 50x30 Iraqi demo */
+        /* If first launch without setup: show login/onboarding screen */
         if (!state.settings.setupCompleted) {
           renderOnboarding();
         } else {
