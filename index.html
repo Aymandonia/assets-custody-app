@@ -2357,6 +2357,8 @@
         selectMode: false,
         selectedItemIds: [],
         snackbarTimer: null,
+        /* Login session flag (always requires login on fresh load/refresh) */
+        sessionActive: false,
         tempOnboardingLogo: ''
       };
 
@@ -2937,8 +2939,28 @@
         if (ui.snackbarTimer) { clearTimeout(ui.snackbarTimer); ui.snackbarTimer = null; }
       }
 
+      function buildHistoryHash(view, empId) {
+        if (view === 'employee-detail' && empId) return '#employee-detail/' + encodeURIComponent(empId);
+        return '#' + (view || 'dashboard');
+      }
+
+      function currentAppHistoryState(view, empId) {
+        const v = view || ui.view || 'dashboard';
+        const eid = (v === 'employee-detail') ? (empId || ui.selectedEmployeeId || null) : null;
+        return { screen: 'app', view: v, empId: eid };
+      }
+
+      function safePushHistory(st, hash) {
+        try { window.history.pushState(st, '', hash); } catch (e) {}
+      }
+
+      function safeReplaceHistory(st, hash) {
+        try { window.history.replaceState(st, '', hash); } catch (e) {}
+      }
+
       function openModal(options) {
         if (!dialogEl) return;
+        const wasOpen = dialogEl.open;
         const wideClass = options.wide ? ' is-wide' : '';
         dialogEl.innerHTML =
           '<div class="modal-sheet' + wideClass + '">' +
@@ -2953,13 +2975,24 @@
             '<div class="modal-body">' + (options.bodyHtml || '') + '</div>' +
             (options.footerHtml ? '<div class="modal-footer">' + options.footerHtml + '</div>' : '') +
           '</div>';
-        if (!dialogEl.open) dialogEl.showModal();
+        if (!wasOpen) {
+          const prev = (window.history.state && window.history.state.screen !== 'modal')
+            ? window.history.state
+            : currentAppHistoryState();
+          safePushHistory({ screen: 'modal', prev: prev }, window.location.hash || '#modal');
+          dialogEl.showModal();
+        }
         const cb = document.getElementById('modalCloseBtn');
-        if (cb) cb.onclick = closeModal;
+        if (cb) cb.onclick = function () { closeModal(false); };
         if (typeof options.onOpen === 'function') options.onOpen(dialogEl);
       }
-      function closeModal() {
+      function closeModal(fromPopState) {
+        const isPop = fromPopState === true;
         if (dialogEl && dialogEl.open) dialogEl.close();
+        if (!isPop && window.history.state && window.history.state.screen === 'modal') {
+          const prev = window.history.state.prev || currentAppHistoryState();
+          safeReplaceHistory(prev, prev.screen === 'onboarding' ? '#login' : buildHistoryHash(prev.view, prev.empId));
+        }
       }
 
       function confirmDialog(title, message, confirmLabel, onConfirm, isDanger) {
@@ -3014,13 +3047,24 @@
         { id: 'inventory', label: 'الجرد', icon: 'clipboardCheck', invBadge: true }
       ];
 
-      function navigate(view, empId) {
-        if (view !== ui.view || empId !== ui.selectedEmployeeId) {
+      function navigate(view, empId, opts) {
+        const options = opts || {};
+        const targetEmpId = (view === 'employee-detail') ? (empId || ui.selectedEmployeeId || null) : null;
+        if (view !== ui.view || targetEmpId !== ui.selectedEmployeeId) {
           ui.selectMode = false;
           ui.selectedItemIds = [];
         }
         ui.view = view;
-        if (view === 'employee-detail' && empId) ui.selectedEmployeeId = empId;
+        if (view === 'employee-detail' && targetEmpId) ui.selectedEmployeeId = targetEmpId;
+        if (!options.fromPopState) {
+          const cur = window.history.state;
+          const nextState = currentAppHistoryState(view, targetEmpId);
+          const same = cur && cur.screen === 'app' && cur.view === nextState.view && (cur.empId || null) === (nextState.empId || null);
+          if (!same) {
+            if (options.replace) safeReplaceHistory(nextState, buildHistoryHash(nextState.view, nextState.empId));
+            else safePushHistory(nextState, buildHistoryHash(nextState.view, nextState.empId));
+          }
+        }
         hideFloatingToolbar();
         renderApp();
         window.scrollTo({ top: 0, behavior: 'auto' });
@@ -3191,6 +3235,7 @@
           state.settings.orgName = state.settings.orgName || DEFAULT_ORG_NAME;
           state.settings.userName = 'ايمن مناف ذياب';
           state.settings.isGuest = false;
+          ui.sessionActive = true;
           logAudit('تهيئة', 'تسجيل الدخول للنظام: ' + state.settings.orgName);
           saveState();
           root.classList.add('hidden');
@@ -3226,6 +3271,7 @@
           };
           root.classList.add('hidden');
           document.getElementById('appShell').classList.remove('hidden');
+          ui.sessionActive = true;
           haptic('tap');
           navigate('dashboard');
         }
@@ -5420,6 +5466,43 @@
 
         /* Always show login screen on page open / refresh */
         state.settings.isGuest = false;
+        safeReplaceHistory({ screen: 'onboarding' }, '#login');
+
+        window.addEventListener('popstate', function (e) {
+          if (dialogEl && dialogEl.open) {
+            closeModal(true);
+            return;
+          }
+          const st = e.state;
+          const onboardingRoot = document.getElementById('onboardingRoot');
+          const appShell = document.getElementById('appShell');
+
+          if (st && st.screen === 'app') {
+            if (!ui.sessionActive) {
+              safeReplaceHistory({ screen: 'onboarding' }, '#login');
+              renderOnboarding();
+              return;
+            }
+            if (onboardingRoot) onboardingRoot.classList.add('hidden');
+            if (appShell) appShell.classList.remove('hidden');
+            navigate(st.view || 'dashboard', st.empId || null, { fromPopState: true });
+            return;
+          }
+          if (st && st.screen === 'onboarding') {
+            ui.sessionActive = false;
+            state.settings.isGuest = false;
+            renderOnboarding();
+            return;
+          }
+          if (appShell && !appShell.classList.contains('hidden')) {
+            if (ui.view !== 'dashboard') {
+              navigate('dashboard', null, { fromPopState: true });
+            } else {
+              renderOnboarding();
+            }
+          }
+        });
+
         renderOnboarding();
       }
 
